@@ -1,0 +1,70 @@
+<div class="mb-3">
+    <label class="form-label">Category</label>
+
+    <input type="hidden" name="listing[category]" id="categoryInput"
+        value="<%= typeof selectedCategory !== 'undefined' ? selectedCategory : '' %>" required>
+
+    <div class="d-flex flex-wrap gap-2 mt-2">
+
+        <div class="card category-card text-center p-2" data-category="Beach" style="width:80px;">
+            <i class="fa-solid fa-umbrella-beach fs-6"></i>
+            <small class="mt-1">Beach</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Mountain" style="width:80px;">
+            <i class="fa-solid fa-mountain fs-6"></i>
+            <small class="mt-1">Mountain</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Camping" style="width:80px;">
+            <i class="fa-solid fa-campground fs-6"></i>
+            <small class="mt-1">Camping</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Cabin" style="width:80px;">
+            <i class="fa-solid fa-house fs-6"></i>
+            <small class="mt-1">Cabin</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Lake" style="width:80px;">
+            <i class="fa-solid fa-water fs-6"></i>
+            <small class="mt-1">Lake</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Farm" style="width:80px;">
+            <i class="fa-solid fa-tractor fs-6"></i>
+            <small class="mt-1">Farm</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="City" style="width:80px;">
+            <i class="fa-solid fa-city fs-6"></i>
+            <small class="mt-1">City</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Luxury" style="width:80px;">
+            <i class="fa-solid fa-gem fs-6"></i>
+            <small class="mt-1">Luxury</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Trending" style="width:80px;">
+            <i class="fa-solid fa-fire fs-6"></i>
+            <small class="mt-1">Trending</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Castle" style="width:80px;">
+            <i class="fa-solid fa-chess-rook fs-6"></i>
+            <small class="mt-1">Castle</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Pool" style="width:80px;">
+            <i class="fa-solid fa-person-swimming fs-6"></i>
+            <small class="mt-1">Pool</small>
+        </div>
+
+        <div class="card category-card text-center p-2" data-category="Arctic" style="width:80px;">
+            <i class="fa-regular fa-snowflake fs-6"></i>
+            <small class="mt-1">Arctic</small>
+        </div>
+
+    </div>
+</div>

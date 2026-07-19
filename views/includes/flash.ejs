@@ -1,0 +1,13 @@
+<% if(success && success.length){ %>
+<div class="alert alert-success alert-dismissible fade show flash-msg shadow-sm border-0 rounded-4 d-flex align-items-center">
+    <i class="fa-solid fa-circle-check me-2 fs-4"></i>
+    <span><%= success %></span>
+</div>
+<% } %>
+
+<% if(error && error.length){ %>
+<div class="alert alert-danger alert-dismissible fade show flash-msg shadow-sm border-0 rounded-4 d-flex align-items-center">
+    <i class="fa-solid fa-circle-xmark me-2 fs-4"></i>
+    <span><%= error %></span>
+</div>
+<% } %>

@@ -1,0 +1,212 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="show-container">
+
+    
+
+    <h4 class="title">
+        <%= listing.title %>
+    </h4>
+
+    <img
+        src="<%= listing.image.url %>"
+        alt="<%= listing.title %>"
+        class="show-listing-img"
+    >
+
+    <div class="listing-content">
+
+        <div class="owner">
+            <h5>Owned by  <%= listing.owner.username %></h5>
+        </div>
+        <br>
+
+        <div class="price">
+            ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+        </div>
+
+        <div class="location">
+            📍 <%= listing.location %>, <%= listing.country %>
+        </div>
+
+        <hr>
+
+        <h2 class="heading">About this place</h2>
+
+        <p class="description">
+            <%= listing.description %>
+        </p>
+
+        <hr>
+
+        <div class="info">
+            <p><strong>Location:</strong> <%= listing.location %></p>
+            <p><strong>Country:</strong> <%= listing.country %></p>
+            <p><strong>Price:</strong> ₹ <%= listing.price.toLocaleString("en-IN") %> / night</p>
+        </div>
+
+    </div>
+
+    <!--review-->
+
+    <% if (currentUser){ %>
+
+    <div class="review-section">
+
+       <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="review-form needs-validation ">
+
+    <label>Your Rating</label>
+
+    <div class="star-rating">
+
+        <input
+            type="radio"
+            id="5-stars"
+            name="review[rating]"
+            value="5"
+            required
+        >
+        <label for="5-stars">&#9733;</label>
+
+        <input
+            type="radio"
+            id="4-stars"
+            name="review[rating]"
+            value="4"
+        >
+        <label for="4-stars">&#9733;</label>
+
+        <input
+            type="radio"
+            id="3-stars"
+            name="review[rating]"
+            value="3"
+        >
+        <label for="3-stars">&#9733;</label>
+
+        <input
+            type="radio"
+            id="2-stars"
+            name="review[rating]"
+            value="2"
+        >
+        <label for="2-stars">&#9733;</label>
+
+        <input
+            type="radio"
+            id="1-star"
+            name="review[rating]"
+            value="1"
+        >
+        <label for="1-star">&#9733;</label>
+
+    </div>
+
+    <div class="review-input">
+
+        <textarea
+            class="form-control"
+            name="review[comment]"
+            rows="5"
+            placeholder="Share your experience..."
+            required
+        ></textarea>
+
+
+        <button type="submit" class="review-btn">
+            Submit Review
+        </button>
+
+    </div>
+
+</form>
+
+    </div>
+    <% } %>
+
+<!--all reviews-->
+
+
+<div class="row g-4">
+
+    <% for(let review of listing.reviews){ %>
+
+        <div class="col-md-6">
+
+            <div class="card review-card h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-circle-user fa-2x me-2"></i>
+
+                            <div>
+                                <h6 class="mb-0"><%= review.author.username %></h6>
+                                <small class="text-muted">
+                                    <%= new Date(review.createdAt).toLocaleDateString("en-IN",{
+                                        day:"numeric",
+                                        month:"short",
+                                        year:"numeric"
+                                    }) %>
+                                </small>
+                            </div>
+                        </div>
+
+                        <span class="badge bg-dark rounded-pill">
+                            ⭐ <%= review.rating %>/5
+                        </span>
+
+                    </div>
+
+                    <p class="card-text">
+                        <%= review.comment %>
+                    </p>
+                    <% if(currentUser && currentUser.equals(review.author._id)){ %>
+                    <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+                        <button class="btn btn-danger btn-sm">
+                            Delete Review
+                        </button>
+
+                    </form>
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+
+
+<!-- Edit and Delete Buttons -->
+    <% if( currentUser && currentUser.equals(listing.owner)){ %>
+    <div class="card-btns">
+
+        <form action="/listings/<%= listing._id %>/edit" method="GET">
+            <button class="card-btn edit-btn">
+                ✏️ Edit Listing
+            </button>
+        </form>
+
+        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+            <button class="card-btn delete-btn">
+                🗑 Delete Listing
+            </button>
+        </form>
+
+    </div>
+
+    <% } %>
+
+    
+
+
+</div>
+
+   
