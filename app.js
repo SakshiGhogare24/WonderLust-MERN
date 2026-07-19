@@ -139,6 +139,9 @@ app.use("/listings/:id/reviews",reviewRouter);
 //user
 app.use("/user",userRouter);
 
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 //normal
 app.get("/", (req, res) => {
