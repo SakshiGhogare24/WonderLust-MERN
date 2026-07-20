@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import mongoose from "mongoose";
 import Listing from "../models/listing.js";
 
@@ -9,7 +12,7 @@ main()
     .catch((err) => console.log(err));
 
 async function main() {
-    await mongoose.connect("mongodb://127.0.0.1:27017/wonderlust");
+    await mongoose.connect(process.env.MONGO_ATLAS_DB);
 }
 
 async function updateCategories() {
