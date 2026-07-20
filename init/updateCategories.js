@@ -1,18 +1,22 @@
 import dotenv from "dotenv";
-dotenv.config();
+
+dotenv.config({ path: "../.env" });
+
+console.log(process.env.MONGO_ATLAS_DB); // Temporary check
 
 import mongoose from "mongoose";
 import Listing from "../models/listing.js";
 
 main()
-    .then(() => {
-        console.log("Connected to MongoDB");
-        updateCategories();
-    })
-    .catch((err) => console.log(err));
+  .then(async () => {
+    console.log("Connected to MongoDB");
+    await updateCategories();
+    mongoose.connection.close();
+  })
+  .catch((err) => console.log(err));
 
 async function main() {
-    await mongoose.connect(process.env.MONGO_ATLAS_DB);
+  await mongoose.connect(process.env.MONGO_ATLAS_DB);
 }
 
 async function updateCategories() {
@@ -56,5 +60,5 @@ async function updateCategories() {
     }
 
     console.log("✅ Categories updated successfully!");
-    mongoose.connection.close();
+    
 }

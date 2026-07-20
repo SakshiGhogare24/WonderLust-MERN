@@ -1,14 +1,23 @@
 import dotenv from "dotenv";
-dotenv.config();
+
+dotenv.config({ path: "../.env" });
+
+console.log(process.env.MONGO_ATLAS_DB); // Temporary check
 
 import mongoose from "mongoose";
 import initdata from "./data.js";
 import Listing from "../models/listing.js";
 
-main().then(() => console.log("connected to mongodb")).catch(err => console.log(err));
+main()
+  .then(async () => {
+    console.log("Connected to MongoDB");
+    await initDB();
+    mongoose.connection.close();
+  })
+  .catch((err) => console.log(err));
 
-async function main(){
-   await mongoose.connect(process.env.MONGO_ATLAS_DB);
+async function main() {
+  await mongoose.connect(process.env.MONGO_ATLAS_DB);
 }
 
 const initDB=async () => {
@@ -25,4 +34,4 @@ const initDB=async () => {
     }
 };
 
-initDB();
+
