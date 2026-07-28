@@ -46,6 +46,8 @@ app.engine("ejs", ejsMate);
 import listingRouter from './routes/listings.js';
 import reviewRouter from './routes/review.js';
 import userRouter from './routes/user.js';
+import hostRouter from './routes/host.js';
+import wishlistRouter from './routes/wishlist.js';
 
 //flash
 import flash from "connect-flash";
@@ -138,6 +140,12 @@ app.use("/listings/:id/reviews",reviewRouter);
 
 //user
 app.use("/user",userRouter);
+
+//host
+app.use("/host", hostRouter);
+
+//wishlist
+app.use("/wishlist", wishlistRouter);
 
 app.get("/", (req, res) => {
     res.redirect("/listings");

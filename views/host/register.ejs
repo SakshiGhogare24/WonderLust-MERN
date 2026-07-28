@@ -1,0 +1,118 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+    <div class="row align-items-center g-5 min-vh-75">
+
+        <!-- ====== LEFT — HERO SECTION ====== -->
+        <div class="col-lg-6">
+
+            <div class="mb-4">
+                <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2 fw-semibold mb-3 d-inline-block">
+                    <i class="fa-solid fa-house-chimney me-1"></i> Become a Host
+                </span>
+                <h1 class="fw-bold display-5 mb-3 lh-sm">
+                    Share your space and<br>
+                    <span class="text-danger">earn with WonderLust.</span>
+                </h1>
+                <p class="text-muted fs-6 mb-4">
+                    Join thousands of hosts welcoming travellers to their homes.
+                    Set your own schedule, your own price — WonderLust handles the rest.
+                </p>
+            </div>
+
+            <!-- Benefits List -->
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
+                <li class="d-flex align-items-start gap-3">
+                    <div class="rounded-circle bg-danger-subtle d-flex align-items-center justify-content-center flex-shrink-0"
+                        style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-shield-halved text-danger"></i>
+                    </div>
+                    <div>
+                        <p class="mb-0 fw-semibold">Host Protection</p>
+                        <p class="mb-0 text-muted small">Every booking comes with our host guarantee.</p>
+                    </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                    <div class="rounded-circle bg-danger-subtle d-flex align-items-center justify-content-center flex-shrink-0"
+                        style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-wallet text-danger"></i>
+                    </div>
+                    <div>
+                        <p class="mb-0 fw-semibold">Earn on Your Terms</p>
+                        <p class="mb-0 text-muted small">You set the price. Get paid directly after checkout.</p>
+                    </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                    <div class="rounded-circle bg-danger-subtle d-flex align-items-center justify-content-center flex-shrink-0"
+                        style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-headset text-danger"></i>
+                    </div>
+                    <div>
+                        <p class="mb-0 fw-semibold">24/7 Host Support</p>
+                        <p class="mb-0 text-muted small">Our team is always available to help you host better.</p>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+
+        <!-- ====== RIGHT — FORM SECTION ====== -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow rounded-4 p-4 p-md-5">
+
+                <div class="mb-4">
+                    <h4 class="fw-bold mb-1">Create your host profile</h4>
+                    <p class="text-muted small mb-0">Just two quick details to get started.</p>
+                </div>
+
+                <form action="/host" method="POST" class="needs-validation" novalidate>
+
+                    <!-- Location (City) — first as per spec -->
+                    <div class="mb-4">
+                        <label for="city" class="form-label fw-semibold">
+                            <i class="fa-solid fa-location-dot text-danger me-1"></i>Location
+                        </label>
+                        <input
+                            id="city"
+                            type="text"
+                            class="form-control form-control-lg rounded-3"
+                            name="city"
+                            placeholder="e.g. Mumbai, Goa, Delhi"
+                            required
+                        >
+                        <div class="form-text text-muted">The city you'll primarily host from.</div>
+                    </div>
+
+                    <!-- Bio — second -->
+                    <div class="mb-4">
+                        <label for="bio" class="form-label fw-semibold">
+                            <i class="fa-solid fa-pen-line text-danger me-1"></i>Bio
+                            <span class="text-muted fw-normal small ms-1">(optional)</span>
+                        </label>
+                        <textarea
+                            id="bio"
+                            name="bio"
+                            class="form-control rounded-3"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Tell guests a little about yourself — what makes your space special, local tips, travel stories..."
+                        ></textarea>
+                        <div class="form-text text-muted">Max 500 characters. This will appear on your host profile.</div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-danger w-100 py-3 fw-semibold rounded-3 fs-6">
+                        <i class="fa-solid fa-house-chimney-user me-2"></i>Become a Host
+                    </button>
+
+                    <p class="text-muted text-center small mt-3 mb-0">
+                        By registering, you agree to WonderLust's hosting terms.
+                    </p>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

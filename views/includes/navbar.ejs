@@ -1,88 +1,206 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-3">
-  <div class="container-fluid px-5 py-3">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top" style="padding: 18px 0;">
+  <div class="container-fluid px-4 px-lg-5 d-flex align-items-center gap-3">
 
-    <!-- Logo -->
-    <a class="navbar-brand fw-bold text-danger" href="#">
+    <!-- ── LEFT: Logo ─────────────────────────────────────────── -->
+    <a class="navbar-brand fw-bold text-danger fs-5 flex-shrink-0 me-3" href="/listings">
       <i class="fa-solid fa-compass me-2"></i>WonderLust
     </a>
 
-    <!-- Mobile Toggle -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <!-- ── CENTER: Search Bar ─────────────────────────────────── -->
+    <form class="d-none d-lg-flex flex-grow-1 justify-content-center" action="/listings/search" method="GET">
+      <div class="d-flex align-items-center border rounded-pill shadow-sm px-3 py-1"
+        style="max-width: 420px; width: 100%; cursor: pointer;">
+        <input type="text" name="query" class="form-control border-0 shadow-none bg-transparent ps-1 pe-2"
+          placeholder="Search destinations" value="<%= typeof query !== 'undefined' ? query : '' %>" autocomplete="off"
+          style="font-size: 0.9rem;">
+        <button type="submit"
+          class="btn btn-danger rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width: 34px; height: 34px; padding: 0;">
+          <i class="fa-solid fa-magnifying-glass" style="font-size: 0.8rem;"></i>
+        </button>
+      </div>
+    </form>
 
-    <!-- Navbar Content -->
-    <div class="collapse navbar-collapse" id="navbarNav">
+    <!-- ── RIGHT: Actions ─────────────────────────────────────── -->
+    <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0">
 
-      <!-- Center Search Bar -->
-      <form class="d-flex mx-auto" style="max-width: 450px; width: 100%;" action="/listings/search" method="GET">
-        <div class="input-group shadow-sm rounded-pill overflow-hidden">
-          <input type="text" class="form-control border-0" placeholder="Search destinations" name="query"
+      <%# ── GUEST ──────────────────────────────────────────────── %>
+        <% if (!currentUser) { %>
+
+          <%# "Become a Host" → redirects guest to Login %>
+            <a href="/user/login" class="nav-link fw-semibold px-3 d-none d-lg-block rounded-pill wl-host-link">
+              Become a Host
+            </a>
+
+            <%# Globe icon %>
+              <a href="#"
+                class="nav-link px-2 d-none d-lg-flex align-items-center justify-content-center rounded-circle wl-globe">
+                <i class="fa-solid fa-globe" style="font-size: 1rem;"></i>
+              </a>
+
+              <%# User Menu Dropdown: Login / Signup %>
+                <div class="dropdown">
+                  <button class="btn d-flex align-items-center gap-2 border rounded-pill px-3 py-2 wl-user-menu"
+                    type="button" id="guestMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-solid fa-bars" style="font-size: 0.85rem;"></i>
+                    <i class="fa-solid fa-circle-user text-secondary" style="font-size: 1.4rem;"></i>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 py-2 mt-2"
+                    aria-labelledby="guestMenu" style="min-width: 200px;">
+                    <li>
+                      <a class="dropdown-item rounded-3 fw-semibold py-2" href="/user/login">
+                        Login
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item rounded-3 py-2 text-muted" href="/user/signup">
+                        Sign Up
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <%# ── CLIENT ─────────────────────────────────────────────── %>
+                  <% } else if (currentUser.role==="client" ) { %>
+
+                    <%# "Become a Host" → opens Host registration form %>
+                      <a href="/host" class="nav-link fw-semibold px-3 d-none d-lg-block rounded-pill wl-host-link">
+                        Become a Host
+                      </a>
+
+                      <%# Globe icon %>
+                        <a href="#"
+                          class="nav-link px-2 d-none d-lg-flex align-items-center justify-content-center rounded-circle wl-globe">
+                          <i class="fa-solid fa-globe" style="font-size: 1rem;"></i>
+                        </a>
+
+                        <%# User Menu Dropdown: Profile / Logout %>
+                          <div class="dropdown">
+                            <button
+                              class="btn d-flex align-items-center gap-2 border rounded-pill px-3 py-2 wl-user-menu"
+                              type="button" id="clientMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                              <i class="fa-solid fa-bars" style="font-size: 0.85rem;"></i>
+                              <i class="fa-solid fa-circle-user text-secondary" style="font-size: 1.4rem;"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 py-2 mt-2"
+                              aria-labelledby="clientMenu" style="min-width: 200px;">
+                              <li>
+                                <span class="dropdown-item-text text-muted small px-3">
+                                  <%= currentUser.username %>
+                                </span>
+                              </li>
+                              <li>
+                                <hr class="dropdown-divider my-1">
+                              </li>
+                              <li>
+                                <a class="dropdown-item rounded-3 py-2 fw-semibold" href="/host/profile">
+                                  Profile
+                                </a>
+                              </li>
+                              <li>
+                                <hr class="dropdown-divider my-1">
+                              </li>
+                              <li>
+                                <form action="/user/logout" method="POST">
+                                  <button class="dropdown-item rounded-3 py-2 text-danger" type="submit">
+                                    Logout
+                                  </button>
+                                </form>
+                              </li>
+                            </ul>
+                          </div>
+
+                          <%# ── HOST ───────────────────────────────────────────────── %>
+                            <% } else if (currentUser.role==="host" ) { %>
+
+                              <%# "Become a Host" replaced with "Host Dashboard" for hosts %>
+                                <a href="/host/dashboard"
+                                  class="nav-link fw-semibold px-3 d-none d-lg-block rounded-pill wl-host-link">
+                                  Host Dashboard
+                                </a>
+
+                                <%# Globe icon %>
+                                  <a href="#"
+                                    class="nav-link px-2 d-none d-lg-flex align-items-center justify-content-center rounded-circle wl-globe">
+                                    <i class="fa-solid fa-globe" style="font-size: 1rem;"></i>
+                                  </a>
+
+                                  <%# User Menu Dropdown: Profile / My Listings / Create Listing / Logout %>
+                                    <div class="dropdown">
+                                      <button
+                                        class="btn d-flex align-items-center gap-2 border border-danger rounded-pill px-3 py-2 wl-user-menu wl-user-menu--host"
+                                        type="button" id="hostMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-solid fa-bars" style="font-size: 0.85rem;"></i>
+                                        <i class="fa-solid fa-circle-user text-danger" style="font-size: 1.4rem;"></i>
+                                      </button>
+                                      <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 py-2 mt-2"
+                                        aria-labelledby="hostMenu" style="min-width: 200px;">
+                                        <li>
+                                          <span class="dropdown-item-text text-muted small px-3">
+                                            <%= currentUser.username %>
+                                              <span class="badge bg-danger-subtle text-danger ms-1"
+                                                style="font-size: 0.7rem;">Host</span>
+                                          </span>
+                                        </li>
+                                        <li>
+                                          <hr class="dropdown-divider my-1">
+                                        </li>
+                                        <li>
+                                          <a class="dropdown-item rounded-3 py-2 fw-semibold" href="/host/profile">
+                                            Profile
+                                          </a>
+                                        </li>
+                                        <li>
+                                          <a class="dropdown-item rounded-3 py-2" href="/host/listings">
+                                            My Listings
+                                          </a>
+                                        </li>
+                                        <li>
+                                          <a class="dropdown-item rounded-3 py-2" href="/listings/new">
+                                            Create Listing
+                                          </a>
+                                        </li>
+                                        <li>
+                                          <hr class="dropdown-divider my-1">
+                                        </li>
+                                        <li>
+                                          <form action="/user/logout" method="POST">
+                                            <button class="dropdown-item rounded-3 py-2 text-danger" type="submit">
+                                              Logout
+                                            </button>
+                                          </form>
+                                        </li>
+                                      </ul>
+                                    </div>
+
+                                    <% } %>
+
+                                      <!-- Mobile Toggle (shown only on small screens) -->
+                                      <button class="navbar-toggler border-0 d-lg-none ms-1" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#mobileSearch"
+                                        aria-controls="mobileSearch" aria-expanded="false" aria-label="Toggle search">
+                                        <span class="navbar-toggler-icon"></span>
+                                      </button>
+
+    </div>
+    <!-- /RIGHT -->
+
+  </div>
+
+  <!-- ── MOBILE: Search bar (collapsed) ──────────────────────── -->
+  <div class="collapse d-lg-none" id="mobileSearch">
+    <div class="px-4 py-2 border-top">
+      <form action="/listings/search" method="GET">
+        <div class="input-group rounded-pill overflow-hidden shadow-sm">
+          <input type="text" name="query" class="form-control border-0 bg-light" placeholder="Search destinations"
             value="<%= typeof query !== 'undefined' ? query : '' %>" autocomplete="off">
-          <button class="btn btn-danger px-4" type="submit">
+          <button type="submit" class="btn btn-danger px-4">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
         </div>
       </form>
-
-      <!-- Right Menu -->
-      <ul class="navbar-nav ms-auto align-items-lg-center">
-
-        <li class="nav-item">
-          <a class="nav-link fw-semibold" href="/listings/new">
-            WonderLust your home
-          </a>
-        </li>
-
-        <li class="nav-item mx-lg-2">
-          <a class="nav-link" href="#">
-            <i class="fa-solid fa-globe"></i>
-          </a>
-        </li>
-
-
-        <!-- User Menu -->
-
-        <li class="nav-item dropdown">
-          <a class="nav-link" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <div class="border rounded-pill px-3 py-2 d-flex align-items-center gap-3">
-              <i class="fa-solid fa-bars"></i>
-              <i class="fa-solid fa-user text-secondary"></i>
-            </div>
-          </a>
-
-          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userMenu">
-
-            <% if(!currentUser) { %>
-              <li>
-                <a class="dropdown-item" href="/user/signup">Sign Up</a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="/user/login">Login</a>
-              </li>
-              <% } if(currentUser) { %>
-                <li>
-                  <span class="dropdown-item-text fw-semibold text-truncate" style="max-width: 200px;">
-                    Hello, <%= currentUser.username %>
-                  </span>
-                </li>
-                <li>
-                  <hr class="dropdown-divider">
-                </li>
-                <li>
-                  <form action="/user/logout" method="POST">
-                    <button class="dropdown-item text-danger" type="submit">
-                      Logout
-                    </button>
-                  </form>
-                </li>
-                <% } %>
-
-          </ul>
-        </li>
-
-      </ul>
-
     </div>
   </div>
+
 </nav>
+

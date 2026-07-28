@@ -8,7 +8,21 @@ const userSchema = new Schema({
         type: String,
         required: true,
         unique: true
-    }
+    },
+    role: {
+        type: String,
+        enum: ["client", "host"],
+        default: "client"
+    },
+
+    // Array of saved listings for the user's personal wishlist.
+    // $addToSet is used at write-time to prevent duplicate entries.
+    wishlist: [
+        {
+            type: Schema.Types.ObjectId,
+            ref: "Listing",
+        }
+    ]
 });
 
 

@@ -45,7 +45,33 @@
             <p><strong>Price:</strong> ₹ <%= listing.price.toLocaleString("en-IN") %> / night</p>
         </div>
 
+        <hr>
+
+        <!--  Wishlist button — only shown to logged-in non-owner users  -->
+        <% if (currentUser && !currentUser.equals(listing.owner)) { %>
+
+            <% if (isSaved) { %>
+                <!-- Already saved → clicking removes it -->
+                <form action="/wishlist/<%= listing._id %>?_method=DELETE" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold">
+                        <i class="fa-solid fa-heart me-2"></i>Saved to Wishlist
+                    </button>
+                </form>
+            <% } else { %>
+                <!-- Not saved → clicking saves it -->
+                <form action="/wishlist/<%= listing._id %>" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger rounded-pill px-4 fw-semibold">
+                        <i class="fa-regular fa-heart me-2"></i>Save to Wishlist
+                    </button>
+                </form>
+            <% } %>
+
+        <% } %>
+
     </div>
+    <!--/listing-content-->
+
+
 
     <!--review-->
 

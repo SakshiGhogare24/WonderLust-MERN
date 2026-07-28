@@ -1,0 +1,266 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <!-- ── PAGE HEADER ──────────────────────────────────────────── -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-5">
+        <div>
+            <p class="text-muted small text-uppercase fw-semibold mb-1" style="letter-spacing: 0.5px;">Host Dashboard</p>
+            <h1 class="fw-bold fs-2 mb-1 text-dark">Edit Profile</h1>
+            <p class="text-muted mb-0">Update your contact details, location, bio, and profile picture.</p>
+        </div>
+        <div>
+            <a href="/host/profile" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Profile
+            </a>
+        </div>
+    </div>
+
+
+    <!-- ── TWO-COLUMN LAYOUT ─────────────────────────────────────── -->
+    <div class="row g-4 justify-content-center">
+
+        <!-- ── LEFT: Profile Image Card ──────────────────────────── -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+
+                <h6 class="fw-bold text-uppercase text-muted small mb-4" style="letter-spacing: 0.5px;">
+                    <i class="fa-solid fa-image text-danger me-2"></i>Profile Picture
+                </h6>
+
+                <!-- Current / Preview Image -->
+                <div class="d-flex justify-content-center mb-3">
+                    <div class="position-relative" style="width: 130px; height: 130px;">
+                        <% if (hostProfile.profileImage && hostProfile.profileImage.url && hostProfile.profileImage.url.length > 0) { %>
+                            <!-- Existing Cloudinary profile image -->
+                            <img
+                                id="imgPreview"
+                                src="<%= hostProfile.profileImage.url %>"
+                                alt="Profile picture"
+                                class="rounded-circle border shadow-sm"
+                                style="width: 130px; height: 130px; object-fit: cover;">
+                        <% } else { %>
+                            <!-- Placeholder avatar: initials on a coloured circle -->
+                            <div
+                                id="imgPreview"
+                                class="rounded-circle bg-danger d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
+                                style="width: 130px; height: 130px; font-size: 3rem;">
+                                <%= currentUser.username.charAt(0).toUpperCase() %>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Username & Email summary (read-only display) -->
+                <h5 class="fw-bold mb-0 text-dark"><%= currentUser.username %></h5>
+                <p class="text-muted small mb-3"><%= currentUser.email %></p>
+
+                <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2 fw-semibold mb-4">
+                    <i class="fa-solid fa-house-chimney me-1"></i>Host
+                </span>
+
+                <hr class="my-3">
+
+                <!-- File picker — wired to the form below via id -->
+                <label for="profileImageInput" class="fw-semibold small text-muted mb-2 d-block">
+                    Choose Image
+                </label>
+                <label for="profileImageInput"
+                       class="btn btn-outline-danger rounded-pill px-4 fw-semibold w-100 mb-2"
+                       style="cursor: pointer;">
+                    <i class="fa-solid fa-camera me-2"></i>Select Photo
+                </label>
+                <p class="text-muted" style="font-size: 0.75rem;">
+                    JPG, JPEG, or PNG &nbsp;·&nbsp; Max 5 MB
+                </p>
+
+            </div>
+        </div>
+
+
+        <!-- ── RIGHT: Form Card ───────────────────────────────────── -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <!--
+                        action  → existing POST /host/profile/edit route (Step 2)
+                        enctype → required for multer to receive the image file
+                    -->
+                    <form
+                        action="/host/profile/edit"
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="needs-validation"
+                        novalidate>
+
+                        <!--
+                            Hidden file input — triggered by the "Select Photo" label above.
+                            name="profileImage" must match upload.single("profileImage") in routes/host.js
+                        -->
+                        <input
+                            type="file"
+                            id="profileImageInput"
+                            name="profileImage"
+                            accept="image/png, image/jpeg, image/jpg"
+                            class="d-none">
+
+                        <!-- ── SECTION: Account Info (read-only) ───────────── -->
+                        <h6 class="fw-bold text-uppercase text-muted small mb-4" style="letter-spacing: 0.5px;">
+                            <i class="fa-solid fa-circle-user text-danger me-2"></i>Account Information
+                        </h6>
+
+                        <div class="row g-3 mb-4">
+
+                            <!-- Username (read-only) -->
+                            <div class="col-sm-6">
+                                <label for="username" class="form-label fw-semibold small">
+                                    <i class="fa-solid fa-user me-1 text-danger"></i>Username
+                                </label>
+                                <input
+                                    id="username"
+                                    type="text"
+                                    class="form-control rounded-3 bg-light"
+                                    value="<%= currentUser.username %>"
+                                    readonly
+                                    tabindex="-1">
+                                <div class="form-text text-muted">Cannot be changed here.</div>
+                            </div>
+
+                            <!-- Email (read-only) -->
+                            <div class="col-sm-6">
+                                <label for="email" class="form-label fw-semibold small">
+                                    <i class="fa-solid fa-envelope me-1 text-danger"></i>Email
+                                </label>
+                                <input
+                                    id="email"
+                                    type="email"
+                                    class="form-control rounded-3 bg-light"
+                                    value="<%= currentUser.email %>"
+                                    readonly
+                                    tabindex="-1">
+                                <div class="form-text text-muted">Cannot be changed here.</div>
+                            </div>
+
+                        </div>
+
+                        <hr class="mb-4">
+
+                        <!-- ── SECTION: Host Info (editable) ───────────────── -->
+                        <h6 class="fw-bold text-uppercase text-muted small mb-4" style="letter-spacing: 0.5px;">
+                            <i class="fa-solid fa-house-chimney text-danger me-2"></i>Host Information
+                        </h6>
+
+                        <div class="row g-3 mb-3">
+
+                            <!-- Phone -->
+                            <div class="col-sm-6">
+                                <label for="phone" class="form-label fw-semibold small">
+                                    <i class="fa-solid fa-phone me-1 text-danger"></i>Phone
+                                    <span class="text-muted fw-normal ms-1">(optional)</span>
+                                </label>
+                                <input
+                                    id="phone"
+                                    type="tel"
+                                    class="form-control rounded-3"
+                                    name="phone"
+                                    value="<%= hostProfile.phone || '' %>"
+                                    placeholder="e.g. +91 98765 43210">
+                            </div>
+
+                            <!-- City -->
+                            <div class="col-sm-6">
+                                <label for="city" class="form-label fw-semibold small">
+                                    <i class="fa-solid fa-location-dot me-1 text-danger"></i>City
+                                    <span class="text-muted fw-normal ms-1">(optional)</span>
+                                </label>
+                                <input
+                                    id="city"
+                                    type="text"
+                                    class="form-control rounded-3"
+                                    name="city"
+                                    value="<%= hostProfile.city || '' %>"
+                                    placeholder="e.g. Mumbai, Goa, Delhi">
+                                <div class="form-text text-muted">The city you primarily host from.</div>
+                            </div>
+
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="mb-5">
+                            <label for="bio" class="form-label fw-semibold small">
+                                <i class="fa-solid fa-pen-line me-1 text-danger"></i>Bio
+                                <span class="text-muted fw-normal ms-1">(optional)</span>
+                            </label>
+                            <textarea
+                                id="bio"
+                                name="bio"
+                                class="form-control rounded-3"
+                                rows="5"
+                                maxlength="500"
+                                placeholder="Tell guests a little about yourself..."
+                                oninput="updateBioCount(this)"><%= hostProfile.bio || '' %></textarea>
+                            <div class="d-flex justify-content-between mt-1">
+                                <div class="form-text text-muted">Shown on your public host profile.</div>
+                                <div class="form-text text-muted">
+                                    <span id="bioCount"><%= hostProfile.bio ? hostProfile.bio.length : 0 %></span> / 500
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── ACTION BUTTONS ──────────────────────────────── -->
+                        <div class="d-flex flex-column flex-sm-row gap-3">
+                            <a href="/host/profile"
+                               class="btn btn-outline-secondary rounded-pill px-5 fw-semibold">
+                                Cancel
+                            </a>
+                            <button type="submit"
+                                    class="btn btn-danger rounded-pill px-5 fw-semibold flex-grow-1">
+                                <i class="fa-solid fa-floppy-disk me-2"></i>Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Informational note -->
+            <p class="text-muted small text-center mt-3">
+                <i class="fa-solid fa-info-circle me-1"></i>
+                Username, email, and verification status cannot be changed here.
+            </p>
+
+        </div>
+        <!-- /RIGHT COLUMN -->
+
+    </div>
+    <!-- /ROW -->
+
+</div>
+
+
+<script>
+    /* ── Bio character counter ───────────────────────────────── */
+    function updateBioCount(el) {
+        document.getElementById("bioCount").textContent = el.value.length;
+    }
+
+    /* ── Image preview when user picks a new file ────────────── */
+    document.getElementById("profileImageInput").addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const container = document.querySelector(".position-relative");
+
+            // Replace whatever is inside the container with a real <img>
+            container.innerHTML =
+                '<img id="imgPreview" src="' + e.target.result + '" ' +
+                'alt="New profile picture" ' +
+                'class="rounded-circle border shadow-sm" ' +
+                'style="width:130px;height:130px;object-fit:cover;">';
+        };
+        reader.readAsDataURL(file);
+    });
+</script>

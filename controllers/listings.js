@@ -70,8 +70,15 @@ const showListing = async (req, res) => {
     if (!listing) {
         throw new ExpressError(404, "Listing not found");
     }
-    
-    res.render("listings/show", { listing });
+
+    // Determine wishlist state without an extra DB query.
+    // req.user.wishlist is an array of ObjectIds; .some() compares via .toString()
+    // to avoid ObjectId reference vs. string mismatch.
+    const isSaved = req.user
+        ? req.user.wishlist.some(wId => wId.toString() === id)
+        : false;
+
+    res.render("listings/show", { listing, isSaved });
 }
 
 

@@ -1,0 +1,124 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <!-- ── PAGE HEADER ──────────────────────────────────────────── -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-5">
+        <div>
+            <p class="text-muted small text-uppercase fw-semibold mb-1" style="letter-spacing: 0.5px;">My Account</p>
+            <h1 class="fw-bold fs-2 mb-1 text-dark">
+                <i class="fa-solid fa-heart text-danger me-2"></i>My Wishlist
+            </h1>
+            <p class="text-muted mb-0">
+                <% if (wishlist.length === 1) { %>
+                    1 saved property
+                <% } else { %>
+                    <%= wishlist.length %> saved properties
+                <% } %>
+            </p>
+        </div>
+        <div>
+            <a href="/listings" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-compass"></i> Browse Listings
+            </a>
+        </div>
+    </div>
+
+
+    <!-- ── EMPTY STATE ────────────────────────────────────────────── -->
+    <% if (wishlist.length === 0) { %>
+
+        <div class="text-center py-5 my-4 bg-white rounded-4 shadow-sm border">
+            <div class="mb-4">
+                <div class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center"
+                     style="width: 90px; height: 90px;">
+                    <i class="fa-regular fa-heart" style="font-size: 3rem;"></i>
+                </div>
+            </div>
+            <h4 class="fw-bold mb-2 text-dark">You haven't saved any listings yet.</h4>
+            <p class="text-muted mb-4" style="max-width: 420px; margin: 0 auto;">
+                Explore properties and tap the heart icon to save your favourites here.
+            </p>
+            <a href="/listings" class="btn btn-danger rounded-pill px-5 py-2 fw-semibold shadow-sm">
+                <i class="fa-solid fa-compass me-2"></i>Browse Listings
+            </a>
+        </div>
+
+
+    <!-- ── WISHLIST CARD GRID ──────────────────────────────────────── -->
+    <% } else { %>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <% for (let listing of wishlist) { %>
+
+            <div class="col">
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden host-listing-card">
+
+                    <!-- Cover Image -->
+                    <div class="position-relative" style="height: 220px; overflow: hidden;">
+                        <img
+                            src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?auto=format&fit=crop&w=800&q=80' %>"
+                            alt="<%= listing.title %>"
+                            class="w-100 h-100"
+                            style="object-fit: cover; transition: transform 0.3s ease;">
+
+                        <!-- Category badge -->
+                        <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm rounded-pill px-3 py-2 small fw-semibold">
+                            <%= listing.category %>
+                        </span>
+
+                        <!-- Heart indicator (saved) -->
+                        <span class="position-absolute top-0 start-0 m-3">
+                            <i class="fa-solid fa-heart text-danger fs-5 drop-shadow"></i>
+                        </span>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body p-4 d-flex flex-column">
+
+                        <!-- Title -->
+                        <h5 class="fw-bold mb-1 text-dark text-truncate" title="<%= listing.title %>">
+                            <%= listing.title %>
+                        </h5>
+
+                        <!-- Location -->
+                        <p class="text-muted small mb-2">
+                            <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                            <%= listing.location %>, <%= listing.country %>
+                        </p>
+
+                        <!-- Price -->
+                        <p class="fw-bold text-dark mb-3 fs-5">
+                            ₹<%= listing.price ? listing.price.toLocaleString("en-IN") : "—" %>
+                            <span class="fw-normal text-muted fs-6">/ night</span>
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-auto pt-3 border-top d-flex gap-2">
+
+                            <!-- View listing -->
+                            <a href="/listings/<%= listing._id %>"
+                               class="btn btn-sm btn-outline-secondary rounded-pill px-3 flex-grow-1 fw-semibold d-flex align-items-center justify-content-center gap-1">
+                                <i class="fa-solid fa-eye"></i> View
+                            </a>
+
+                            <!-- Remove from wishlist (stays on wishlist page after removal) -->
+                            <form action="/wishlist/<%= listing._id %>?_method=DELETE&redirectTo=/wishlist" method="POST" class="d-inline flex-grow-1">
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold w-100 d-flex align-items-center justify-content-center gap-1">
+                                    <i class="fa-solid fa-heart-crack"></i> Remove
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <% } %>
+        </div>
+
+    <% } %>
+
+</div>

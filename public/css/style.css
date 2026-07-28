@@ -1,493 +1,538 @@
- body{
-            background-color:#fefefe;
-            margin:0;
-            padding:0;
-        }
+/* ============================================================
+   BASE
+   ============================================================ */
+body {
+    background-color: #fcfcfc;
+    margin: 0;
+    padding: 0;
+}
 
-        .listing-card{
-            border:none;
-            border-radius:16px;
-            overflow:hidden;
-            transition:all 0.3s ease;
-            box-shadow:0 4px 12px rgba(0,0,0,0.08);
-        }
+/* ============================================================
+   LISTING CARDS (index page)
+   ============================================================ */
+.listing-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
 
-        .listing-card:hover{
-            transform:translateY(-6px);
-            box-shadow:0 12px 25px rgba(0,0,0,0.15);
-        }
+.listing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    opacity: 0.9;
+}
 
-        .listing-img{
-          height:190px;
-          object-fit:cover;
-       }
+.listing-img {
+    height: 190px;
+    object-fit: cover;
+}
 
-        .card-title{
-            font-size:1.2rem;
-            margin-bottom:0.3rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-      }
-        .card-body{
-           padding:0.8rem;
-    }
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
-        .price{
-            color:#fe424d;
-            font-size:1.05rem;
-         margin-bottom:0.7rem;
-        }
+.card-body {
+    padding: 0.8rem;
+}
 
-        .listing-link{
+.price {
+    color: #fe424d;
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+}
+
+.listing-link {
     text-decoration: none;
     color: inherit;
 }
 
-.listing-card{
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.listing-card:hover{
-    transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-}
-
-.listing-card:hover{
-    opacity: 0.9;
-}
-
-        .create-btn{
-          background-color: #ff5a5f !important;
-          color: white !important;
-           padding: 10px 25px;
-          border-radius: 8px;
-           font-weight: 600;
-        }
-
-        .create-btn:hover{
-          background-color: #e14b50 !important;
-    }
-
-
-/*new listing form */
-.listing-form{
+/* ============================================================
+   FORMS
+   ============================================================ */
+.listing-form {
     max-width: 700px;
     margin: 3rem auto;
     padding: 0 1rem;
 }
 
-.form-label{
+.form-label {
     font-weight: 600;
     margin-bottom: 0.4rem;
 }
 
-.form-control{
+.form-control {
     border-radius: 12px;
     padding: 0.75rem 1rem;
 }
 
-.form-control:focus{
+.form-control:focus {
     border-color: #ff385c;
-    box-shadow: 0 0 0 0.15rem rgba(255,56,92,0.25);
+    box-shadow: 0 0 0 0.15rem rgba(255, 56, 92, 0.25);
 }
 
-.create-btn{
+.create-btn {
     background: #ff385c;
     color: white;
     border: none;
-    padding: 10px 20px;
+    padding: 10px 25px;
     border-radius: 8px;
     font-weight: 600;
 }
 
-.create-btn:hover{
+.create-btn:hover {
     background: #e03150;
 }
 
- /*navbar */
- .navbar-brand{
-    font-size:1.5rem;
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar-brand {
+    font-size: 1.5rem;
 }
 
-.nav-link{
-    color:#222 !important;
+.nav-link {
+    color: #222 !important;
 }
 
-.nav-link:hover{
-    color:#ff385c !important;
+.nav-link:hover {
+    color: #ff385c !important;
 }
 
-.input-group{
-    border:1px solid #ddd;
+/* Airbnb-style search pill */
+.input-group {
+    border: 1px solid #ddd;
 }
 
-.input-group:hover{
-    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+.input-group:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.border.rounded-pill{
-    cursor:pointer;
-    transition:0.3s;
+.border.rounded-pill {
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.border.rounded-pill:hover{
-    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+.border.rounded-pill:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-
-/*footer */
-.footer{
-    width:100%;
-    background:#f7f7f7;
-    border-top:1px solid #ddd;
-    margin-top:3rem;
+/* "Become a Host" / "Host Dashboard" link */
+.wl-host-link {
+    transition: background-color 0.15s ease;
+    font-size: 0.92rem;
 }
 
-.footer-content{
-    padding:1rem 2rem;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
+.wl-host-link:hover {
+    background-color: #f5f5f5;
 }
 
-.footer-icons a{
-    color:#222;
-    margin-left:1rem;
-    font-size:1.2rem;
-    text-decoration:none;
+/* Globe icon */
+.wl-globe {
+    width: 38px;
+    height: 38px;
+    transition: background-color 0.15s ease;
+    color: #222;
 }
 
-.footer-icons a:hover{
-    color:#ff385c;
+.wl-globe:hover {
+    background-color: #f5f5f5;
 }
 
-
-
-/*review form */
-
-
-
-.show-container{
-    width:100%;
-    max-width:1140px;   /* or 960px, 1200px, etc. */
-    margin:40px auto;
-    padding:0 12px;
+/* User menu pill */
+.wl-user-menu {
+    background: #fff;
+    transition: box-shadow 0.15s ease;
+    font-size: 0.9rem;
 }
 
-/* ---------- Title ---------- */
-
-.title{
-    font-size:2.2rem;
-    font-weight:600;
-    margin-bottom:25px;
+.wl-user-menu:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
 }
 
-/* ---------- Image ---------- */
-
-.show-listing-img{
-    width:100%;
-    height:520px;
-    object-fit:cover;
-    border-radius:18px;
+/* Host variant pill (red border) */
+.wl-user-menu--host:hover {
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2) !important;
 }
 
-/* ---------- Listing ---------- */
-
-.listing-content{
-    margin-top:20px;
-}
-
-.location{
-    margin-top:8px;
-    color:#717171;
-    font-size:1rem;
-}
-
-.show-container hr{
-    margin:35px 0;
-    border:none;
-    border-top:1px solid #b5aeae;
-}
-
-.heading{
-    font-size:1.4rem;
-    margin-bottom:15px;
-    font-weight:600;
-}
-
-.description{
-    color:#555;
-    line-height:1.8;
-    font-size:1.05rem;
-}
-
-.info{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-}
-
-.info p{
-    font-size:1rem;
-}
-
-/* ---------- Review ---------- */
-
-.review-section{
-    margin-top:45px;
-}
-
-.review-input{
-    display:flex;
-    flex-direction: row;
-    justify-content:flex-start;
-    
-
-}
-
-.review-title{
-    font-size:1.5rem;
-    font-weight:700;
-    margin-bottom:25px;
-}
-
-.review-form{
-    background:#fff;
-    border:1px solid #ebebeb;
-    border-radius:18px;
-    padding:20px;
-}
-
-.review-form label{
-    display:block;
-    font-weight:600;
-    margin-bottom:7px;
-}
-
-.star-rating{
-    display:flex;
-    flex-direction:row-reverse;
-    justify-content:flex-end;
-    margin-bottom:12px;
-}
-
-.star-rating input{
-    position:absolute;
-    opacity:0;
-}
-
-.star-rating label{
-    font-size:1.5rem;
-    color:#ddd;
-    cursor:pointer;
-    transition:.25s;
-    margin-right:6px;
-}
-
-.star-rating label:hover,
-.star-rating label:hover ~ label{
-    color:#FFB400;
-}
-
-.star-rating input:checked ~ label{
-    color:#FFB400;
-}
-
-.review-form textarea{
-    height: 60px;
-    width:50%;
-    border:1px solid #ddd;
-    border-radius:15px;
-    padding:10px;
-    resize:none;
-    font-size:15px;
-    outline:none;
-    transition:.3s;
-}
-
-.review-form textarea:focus{
-    border-color:#FF385C;
-    box-shadow:0 0 0 .2rem rgba(255,56,92,.15);
-}
-
-.review-btn{
-    position: relative;
-    top:-9px;
-    margin-left: 25px;
-    margin-top:20px;
-    background:#ff5a5f;
-    color:white;
-    border:none;
-    border-radius:30px;
-    padding:4px 23px;
-    font-size:13px;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.review-btn:hover{
-    background:#E31C5F;
-}
-
-/* ---------- Buttons ---------- */
-
-.card-btns{
-    display:flex;
-    gap:15px;
-    margin-top:45px;
-}
-
-.card-btn{
-    width: auto;
-    padding:10px 20px;
-    border-radius:10px;
-    font-weight:500;
-    cursor:pointer;
-    transition:.3s;
-    font-size:15px;
-}
-
-.edit-btn{
-    background:white;
-    border:1px solid #ccc;
-}
-
-.edit-btn:hover{
-    background:#f7f7f7;
-}
-
-.delete-btn{
-    background:#ff5a5f;
-    color:white;
-    border:none;
-}
-
-.delete-btn:hover{
-    background:#E31C5F;
-}
-
-
-/* ---------- all Reviews List ---------- */
-
-/* Reviews */
-.review-heading{
-    font-size:1.7rem;
-    font-weight:700;
-}
-
-.review-card{
-    border:none;
-    border-radius:18px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-    transition:.3s;
-    overflow:hidden;
-}
-
-.review-card .card-body{
-    padding:1.4rem;
-}
-
-.review-card .card-text{
-    font-size:15px;
-    line-height:1.7;
-    color:#555;
-}
-
-.review-card .badge{
-    font-size:14px;
-    padding:6px 12px;
-}
-
-.review-card i{
-    color:#666;
-}
-
-
-
-/*connect-flash
-    */
-
-.flash-msg{
-    max-width:550px;
-    margin:20px auto;
-    font-size:16px;
-    padding:15px 20px;
-    animation: slideDown .5s ease;
-}
-
-@keyframes slideDown{
-    from{
-        transform:translateY(-30px);
-        opacity:0;
-    }
-    to{
-        transform:translateY(0);
-        opacity:1;
-    }
-}
-
-/* Dropdown Menu */
-
+/* ============================================================
+   DROPDOWN
+   ============================================================ */
 .dropdown-menu {
-  min-width: 180px;
-  border-radius: 12px;
+    min-width: 200px;
+    border-radius: 12px;
 }
 
 .dropdown-item {
-  padding: 10px 18px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
 }
 
 .dropdown-item:hover {
-  background-color: #f7f7f7;
+    background-color: #f7f7f7;
 }
 
 .dropdown-item-text {
-  color: #222;
+    color: #222;
 }
 
-
-/*categories for create listing*/
-.category-card{
-    width:120px;
-    cursor:pointer;
-    transition:0.3s;
-    border-radius:15px;
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    width: 100%;
+    background: #f7f7f7;
+    border-top: 1px solid #ddd;
+    margin-top: 3rem;
 }
 
-.category-card:hover{
-    transform:translateY(-5px);
-    border-color:#fe424d;
+.footer-content {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
-.category-card.active{
-    border:2px solid #fe424d;
-    color:#fe424d;
-    background:#fff5f5;
+.footer-icons a {
+    color: #222;
+    margin-left: 1rem;
+    font-size: 1.2rem;
+    text-decoration: none;
 }
 
-
-/*categoryFilter.ejs*/
-
-.filter{
-    min-width:80px;
-    opacity:0.7;
-    transition:all .2s ease;
+.footer-icons a:hover {
+    color: #ff385c;
 }
 
-.filter:hover{
-    opacity:1;
-    transform:translateY(-3px);
-    color:#fe424d;
+/* ============================================================
+   LISTING DETAIL (show page)
+   ============================================================ */
+.show-container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 40px auto;
+    padding: 0 12px;
 }
 
-.overflow-auto::-webkit-scrollbar{
-    display:none;
+.title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 25px;
 }
 
-.overflow-auto{
-    scrollbar-width:none;
+.show-listing-img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.listing-content {
+    margin-top: 20px;
+}
+
+.location {
+    margin-top: 8px;
+    color: #717171;
+    font-size: 1rem;
+}
+
+.show-container hr {
+    margin: 35px 0;
+    border: none;
+    border-top: 1px solid #b5aeae;
+}
+
+.heading {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.description {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info p {
+    font-size: 1rem;
+}
+
+/* ============================================================
+   REVIEW FORM
+   ============================================================ */
+.review-section {
+    margin-top: 45px;
+}
+
+.review-input {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.review-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.review-form {
+    background: #fff;
+    border: 1px solid #ebebeb;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.review-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.star-rating input {
+    position: absolute;
+    opacity: 0;
+}
+
+.star-rating label {
+    font-size: 1.5rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: 0.25s;
+    margin-right: 6px;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #FFB400;
+}
+
+.star-rating input:checked ~ label {
+    color: #FFB400;
+}
+
+.review-form textarea {
+    height: 60px;
+    width: 50%;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    padding: 10px;
+    resize: none;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.review-form textarea:focus {
+    border-color: #FF385C;
+    box-shadow: 0 0 0 0.2rem rgba(255, 56, 92, 0.15);
+}
+
+.review-btn {
+    position: relative;
+    top: -9px;
+    margin-left: 25px;
+    margin-top: 20px;
+    background: #ff5a5f;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 4px 23px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.review-btn:hover {
+    background: #E31C5F;
+}
+
+/* ============================================================
+   SHOW PAGE BUTTONS
+   ============================================================ */
+.card-btns {
+    display: flex;
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.card-btn {
+    width: auto;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.edit-btn {
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.edit-btn:hover {
+    background: #f7f7f7;
+}
+
+.delete-btn {
+    background: #ff5a5f;
+    color: white;
+    border: none;
+}
+
+.delete-btn:hover {
+    background: #E31C5F;
+}
+
+/* ============================================================
+   REVIEW LIST (show page)
+   ============================================================ */
+.review-heading {
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.review-card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.review-card .card-body {
+    padding: 1.4rem;
+}
+
+.review-card .card-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.review-card .badge {
+    font-size: 14px;
+    padding: 6px 12px;
+}
+
+.review-card i {
+    color: #666;
+}
+
+/* ============================================================
+   FLASH MESSAGES
+   ============================================================ */
+.flash-msg {
+    max-width: 550px;
+    margin: 20px auto;
+    font-size: 16px;
+    padding: 15px 20px;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ============================================================
+   CATEGORY CARDS (create/edit listing form)
+   ============================================================ */
+.category-card {
+    width: 120px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 15px;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: #fe424d;
+}
+
+.category-card.active {
+    border: 2px solid #fe424d;
+    color: #fe424d;
+    background: #fff5f5;
+}
+
+/* ============================================================
+   CATEGORY FILTER BAR (index page)
+   ============================================================ */
+.filter {
+    min-width: 80px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+.filter:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+    color: #fe424d;
+}
+
+.overflow-auto::-webkit-scrollbar {
+    display: none;
+}
+
+.overflow-auto {
+    scrollbar-width: none;
+}
+
+/* ============================================================
+   HOST DASHBOARD — Action Cards
+   ============================================================ */
+.action-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* ============================================================
+   HOST MY LISTINGS — Listing Cards
+   ============================================================ */
+.host-listing-card {
+    transition: box-shadow 0.2s ease;
+}
+
+.host-listing-card:hover {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12) !important;
+}
+
+.host-listing-card:hover img {
+    transform: scale(1.04);
 }
