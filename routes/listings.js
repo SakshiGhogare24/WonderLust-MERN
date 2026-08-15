@@ -3,7 +3,7 @@ const router = express.Router();
 
 //all imports
 import wrapasync from '../utils/wrapAsync.js';
-import { isLoggedIn } from "../middleware.js";
+import { isLoggedIn, isListingOwner } from "../middleware.js";
 import listingController from "../controllers/listings.js";
 import { validateListing } from "../middleware.js";
 import multer from 'multer';
@@ -41,14 +41,21 @@ router.get(
 router.get("/:id", wrapasync(listingController.showListing));
 
 //edit listing (get)
-router.get("/:id/edit", isLoggedIn, wrapasync(listingController.editListing));
+// isLoggedIn  → proves the caller is authenticated
+// isListingOwner → proves the caller owns this specific listing
+router.get("/:id/edit", isLoggedIn, wrapasync(isListingOwner), wrapasync(listingController.editListing));
 
 
  //update listing (put)
-router.put("/:id", isLoggedIn, upload.single("listing[image]"), validateListing, wrapasync(listingController.updateListing));
+// isLoggedIn     → authentication
+// isListingOwner → resource-level authorization (must own before updating)
+// validateListing → input validation (runs after auth to avoid wasted work)
+router.put("/:id", isLoggedIn, wrapasync(isListingOwner), upload.single("listing[image]"), validateListing, wrapasync(listingController.updateListing));
 
 
 //delete
-router.delete("/:id", isLoggedIn, wrapasync(listingController.deleteListing));
+// isLoggedIn     → authentication
+// isListingOwner → resource-level authorization (must own before deleting)
+router.delete("/:id", isLoggedIn, wrapasync(isListingOwner), wrapasync(listingController.deleteListing));
 
 export default router;

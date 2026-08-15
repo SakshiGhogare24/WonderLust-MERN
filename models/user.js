@@ -15,6 +15,23 @@ const userSchema = new Schema({
         default: "client"
     },
 
+    // User Profile fields
+    bio: {
+        type: String,
+        maxlength: [500, "Bio cannot exceed 500 characters"],
+        default: "",
+    },
+    city: {
+        type: String,
+        maxlength: [50, "City cannot exceed 50 characters"],
+        default: "",
+    },
+    country: {
+        type: String,
+        maxlength: [50, "Country cannot exceed 50 characters"],
+        default: "",
+    },
+
     // Array of saved listings for the user's personal wishlist.
     // $addToSet is used at write-time to prevent duplicate entries.
     wishlist: [
@@ -23,7 +40,7 @@ const userSchema = new Schema({
             ref: "Listing",
         }
     ]
-});
+}, { timestamps: true });
 
 
 userSchema.plugin(passportLocalMongoose.default);

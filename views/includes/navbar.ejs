@@ -1,3 +1,18 @@
+<%
+  function buildSortUrl(newSort) {
+    let params = new URLSearchParams();
+    if (newSort) params.append("sort", newSort);
+    if (typeof query !== 'undefined' && query) params.append("query", query);
+    if (typeof category !== 'undefined' && category) params.append("category", category);
+    if (typeof minPrice !== 'undefined' && minPrice) params.append("minPrice", minPrice);
+    if (typeof maxPrice !== 'undefined' && maxPrice) params.append("maxPrice", maxPrice);
+    if (typeof city !== 'undefined' && city) params.append("city", city);
+    if (typeof country !== 'undefined' && country) params.append("country", country);
+    
+    const qs = params.toString();
+    return "/listings" + (qs ? "?" + qs : "");
+  }
+%>
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top" style="padding: 18px 0;">
   <div class="container-fluid px-4 px-lg-5 d-flex align-items-center gap-3">
 
@@ -6,20 +21,45 @@
       <i class="fa-solid fa-compass me-2"></i>WonderLust
     </a>
 
-    <!-- ── CENTER: Search Bar ─────────────────────────────────── -->
-    <form class="d-none d-lg-flex flex-grow-1 justify-content-center" action="/listings/search" method="GET">
-      <div class="d-flex align-items-center border rounded-pill shadow-sm px-3 py-1"
-        style="max-width: 420px; width: 100%; cursor: pointer;">
-        <input type="text" name="query" class="form-control border-0 shadow-none bg-transparent ps-1 pe-2"
-          placeholder="Search destinations" value="<%= typeof query !== 'undefined' ? query : '' %>" autocomplete="off"
-          style="font-size: 0.9rem;">
-        <button type="submit"
-          class="btn btn-danger rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-          style="width: 34px; height: 34px; padding: 0;">
-          <i class="fa-solid fa-magnifying-glass" style="font-size: 0.8rem;"></i>
+    <!-- ── CENTER: Search Bar & Filters ─────────────────────────── -->
+    <div class="d-none d-lg-flex flex-grow-1 justify-content-center align-items-center gap-2">
+      <form class="d-flex" action="/listings" method="GET" style="max-width: 420px; width: 100%;">
+        <% if (typeof category !== 'undefined' && category) { %>
+          <input type="hidden" name="category" value="<%= category %>">
+        <% } %>
+        <% if (typeof sort !== 'undefined' && sort) { %>
+          <input type="hidden" name="sort" value="<%= sort %>">
+        <% } %>
+        <div class="d-flex align-items-center border rounded-pill shadow-sm px-3 py-1 w-100" style="cursor: pointer;">
+          <input type="text" name="query" class="form-control border-0 shadow-none bg-transparent ps-1 pe-2"
+            placeholder="Search destinations" value="<%= typeof query !== 'undefined' ? query : '' %>" autocomplete="off"
+            style="font-size: 0.9rem;">
+          <button type="submit"
+            class="btn btn-danger rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+            style="width: 34px; height: 34px; padding: 0;">
+            <i class="fa-solid fa-magnifying-glass" style="font-size: 0.8rem;"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Sort Dropdown -->
+      <div class="dropdown">
+        <button class="btn btn-outline-secondary rounded-pill d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-arrow-down-a-z"></i> Sort
         </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 mt-2 py-2">
+          <li><a class="dropdown-item py-2 fw-semibold <%= typeof sort !== 'undefined' && (sort === 'newest' || !sort) ? 'active bg-danger text-white' : '' %>" href="<%= buildSortUrl('newest') %>">Newest</a></li>
+          <li><a class="dropdown-item py-2 fw-semibold <%= typeof sort !== 'undefined' && sort === 'oldest' ? 'active bg-danger text-white' : '' %>" href="<%= buildSortUrl('oldest') %>">Oldest</a></li>
+          <li><a class="dropdown-item py-2 fw-semibold <%= typeof sort !== 'undefined' && sort === 'price_asc' ? 'active bg-danger text-white' : '' %>" href="<%= buildSortUrl('price_asc') %>">Price: Low to High</a></li>
+          <li><a class="dropdown-item py-2 fw-semibold <%= typeof sort !== 'undefined' && sort === 'price_desc' ? 'active bg-danger text-white' : '' %>" href="<%= buildSortUrl('price_desc') %>">Price: High to Low</a></li>
+          <li><a class="dropdown-item py-2 fw-semibold <%= typeof sort !== 'undefined' && sort === 'alpha' ? 'active bg-danger text-white' : '' %>" href="<%= buildSortUrl('alpha') %>">Alphabetical (A-Z)</a></li>
+        </ul>
       </div>
-    </form>
+
+      <button class="btn btn-outline-secondary rounded-pill d-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterDrawer" aria-controls="filterDrawer">
+        <i class="fa-solid fa-sliders"></i> Filters
+      </button>
+    </div>
 
     <!-- ── RIGHT: Actions ─────────────────────────────────────── -->
     <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0">
@@ -93,7 +133,7 @@
                                 <hr class="dropdown-divider my-1">
                               </li>
                               <li>
-                                <a class="dropdown-item rounded-3 py-2 fw-semibold" href="/host/profile">
+                                <a class="dropdown-item rounded-3 py-2 fw-semibold" href="/user/profile">
                                   Profile
                                 </a>
                               </li>
@@ -146,7 +186,7 @@
                                           <hr class="dropdown-divider my-1">
                                         </li>
                                         <li>
-                                          <a class="dropdown-item rounded-3 py-2 fw-semibold" href="/host/profile">
+                                          <a class="dropdown-item rounded-3 py-2 fw-semibold" href="/user/profile">
                                             Profile
                                           </a>
                                         </li>
@@ -189,8 +229,11 @@
 
   <!-- ── MOBILE: Search bar (collapsed) ──────────────────────── -->
   <div class="collapse d-lg-none" id="mobileSearch">
-    <div class="px-4 py-2 border-top">
-      <form action="/listings/search" method="GET">
+    <div class="px-4 py-2 border-top d-flex gap-2">
+      <form action="/listings" method="GET" class="flex-grow-1">
+        <% if (typeof category !== 'undefined' && category) { %>
+          <input type="hidden" name="category" value="<%= category %>">
+        <% } %>
         <div class="input-group rounded-pill overflow-hidden shadow-sm">
           <input type="text" name="query" class="form-control border-0 bg-light" placeholder="Search destinations"
             value="<%= typeof query !== 'undefined' ? query : '' %>" autocomplete="off">
@@ -199,8 +242,68 @@
           </button>
         </div>
       </form>
+      <button class="btn btn-outline-secondary rounded-pill" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterDrawer" aria-controls="filterDrawer">
+        <i class="fa-solid fa-sliders"></i>
+      </button>
     </div>
   </div>
 
 </nav>
+
+<!-- ── FILTER DRAWER (OFFCANVAS) ───────────────────────────── -->
+<div class="offcanvas offcanvas-end shadow" tabindex="-1" id="filterDrawer" aria-labelledby="filterDrawerLabel">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title fw-bold" id="filterDrawerLabel"><i class="fa-solid fa-sliders me-2"></i>Filters</h5>
+    <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form action="/listings" method="GET" id="filterForm">
+      
+      <%# Preserve existing query, category, and sort %>
+      <% if (typeof query !== 'undefined' && query) { %>
+        <input type="hidden" name="query" value="<%= query %>">
+      <% } %>
+      <% if (typeof category !== 'undefined' && category) { %>
+        <input type="hidden" name="category" value="<%= category %>">
+      <% } %>
+      <% if (typeof sort !== 'undefined' && sort) { %>
+        <input type="hidden" name="sort" value="<%= sort %>">
+      <% } %>
+
+      <!-- Price Range -->
+      <div class="mb-4">
+        <h6 class="fw-bold mb-3">Price Range</h6>
+        <div class="d-flex align-items-center gap-2">
+          <div class="form-floating flex-grow-1">
+            <input type="number" class="form-control rounded-4" id="minPrice" name="minPrice" placeholder="Min" min="0" value="<%= typeof minPrice !== 'undefined' ? minPrice : '' %>">
+            <label for="minPrice">Minimum (₹)</label>
+          </div>
+          <span class="text-muted">-</span>
+          <div class="form-floating flex-grow-1">
+            <input type="number" class="form-control rounded-4" id="maxPrice" name="maxPrice" placeholder="Max" min="0" value="<%= typeof maxPrice !== 'undefined' ? maxPrice : '' %>">
+            <label for="maxPrice">Maximum (₹)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="mb-4">
+        <h6 class="fw-bold mb-3">Location</h6>
+        <div class="mb-3">
+          <label for="city" class="form-label text-muted small">City</label>
+          <input type="text" class="form-control rounded-pill px-3" id="city" name="city" placeholder="e.g. Mumbai" value="<%= typeof city !== 'undefined' ? city : '' %>">
+        </div>
+        <div class="mb-3">
+          <label for="country" class="form-label text-muted small">Country</label>
+          <input type="text" class="form-control rounded-pill px-3" id="country" name="country" placeholder="e.g. India" value="<%= typeof country !== 'undefined' ? country : '' %>">
+        </div>
+      </div>
+
+    </form>
+  </div>
+  <div class="offcanvas-footer border-top p-3 d-flex justify-content-between align-items-center bg-white">
+    <a href="/listings" class="text-dark fw-semibold text-decoration-none">Clear all</a>
+    <button type="submit" form="filterForm" class="btn btn-danger rounded-pill px-4 fw-semibold">Show properties</button>
+  </div>
+</div>
 

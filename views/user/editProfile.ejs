@@ -1,0 +1,209 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5 max-w-4xl mx-auto" style="max-width: 900px;">
+    
+    <!-- ── PAGE HEADER ──────────────────────────────────────────── -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-5">
+        <div>
+            <p class="text-muted small text-uppercase fw-semibold mb-1" style="letter-spacing: 0.5px;">My Account</p>
+            <h1 class="fw-bold fs-2 mb-1 text-dark">Edit Profile</h1>
+            <p class="text-muted mb-0">Manage your personal information and preferences.</p>
+        </div>
+        <div>
+            <a href="/user/profile" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Profile
+            </a>
+        </div>
+    </div>
+
+    <!-- ── FORM STARTS HERE ────────────────────────────────────── -->
+    <!-- We use POST with _method=PUT via method-override in Express -->
+    <form action="/user/profile?_method=PUT" method="POST" class="needs-validation" novalidate>
+
+        <div class="row g-4">
+
+            <!-- ── LEFT COLUMN: Avatar & Summary ──────────────────── -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100 position-sticky" style="top: 2rem;">
+                    
+                    <h6 class="fw-bold text-uppercase text-muted small mb-4" style="letter-spacing: 0.5px;">
+                        <i class="fa-solid fa-image text-danger me-2"></i>Profile Photo
+                    </h6>
+
+                    <!-- Coming Soon Placeholder -->
+                    <div class="d-flex justify-content-center mb-3">
+                        <div class="position-relative" style="width: 140px; height: 140px;">
+                            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center text-muted fw-bold shadow-sm border border-2 border-secondary border-opacity-25"
+                                style="width: 140px; height: 140px; font-size: 4rem;">
+                                <%= user.username.charAt(0).toUpperCase() %>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold mb-1 text-dark"><%= user.username %></h5>
+                    <p class="text-muted small mb-3"><%= user.email %></p>
+                    
+                    <span class="badge rounded-pill 
+                        <% if (user.role === 'host') { %>
+                            bg-danger-subtle text-danger
+                        <% } else { %>
+                            bg-primary-subtle text-primary
+                        <% } %> px-3 py-2 fw-semibold mb-4 text-capitalize">
+                        <i class="fa-solid <%= user.role === 'host' ? 'fa-house-chimney' : 'fa-user' %> me-1"></i><%= user.role %>
+                    </span>
+
+                    <hr class="my-3">
+
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold w-100 mb-2" disabled>
+                        <i class="fa-solid fa-camera me-2"></i>Change Photo
+                    </button>
+                    <p class="text-muted mb-0" style="font-size: 0.75rem;">
+                        Image uploads coming soon
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- ── RIGHT COLUMN: Input Fields ─────────────────────── -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- ── SECTION: Personal Information ────────────── -->
+                        <h6 class="fw-bold text-uppercase text-muted small mb-4" style="letter-spacing: 0.5px;">
+                            <i class="fa-solid fa-address-card text-primary me-2"></i>Personal Information
+                        </h6>
+
+                        <div class="row g-3 mb-4">
+                            <!-- Username (editable) -->
+                            <div class="col-sm-6">
+                                <label for="username" class="form-label fw-semibold small">
+                                    <i class="fa-solid fa-user me-1 text-primary"></i>Username <span class="text-danger">*</span>
+                                </label>
+                                <input id="username" type="text" class="form-control rounded-3" name="username" value="<%= user.username %>" required minlength="3" maxlength="30">
+                                <div class="invalid-feedback">Username is required (3-30 characters).</div>
+                            </div>
+                            <!-- Email (read-only) -->
+                            <div class="col-sm-6">
+                                <label for="email" class="form-label fw-semibold small">
+                                    <i class="fa-solid fa-envelope me-1 text-primary"></i>Email
+                                </label>
+                                <input id="email" type="email" class="form-control rounded-3 bg-light" value="<%= user.email %>" readonly tabindex="-1">
+                            </div>
+                        </div>
+
+                        <hr class="mb-4">
+
+                        <!-- ── SECTION: Location ────────────────────────── -->
+                        <h6 class="fw-bold text-uppercase text-muted small mb-4" style="letter-spacing: 0.5px;">
+                            <i class="fa-solid fa-map-location-dot text-success me-2"></i>Location
+                        </h6>
+
+                        <div class="row g-3 mb-4">
+                            <!-- City -->
+                            <div class="col-sm-6">
+                                <label for="city" class="form-label fw-semibold small">
+                                    City <span class="text-muted fw-normal ms-1">(optional)</span>
+                                </label>
+                                <input id="city" type="text" class="form-control rounded-3" name="city" value="<%= user.city || '' %>" placeholder="e.g. Mumbai" maxlength="50">
+                            </div>
+                            <!-- Country -->
+                            <div class="col-sm-6">
+                                <label for="country" class="form-label fw-semibold small">
+                                    Country <span class="text-muted fw-normal ms-1">(optional)</span>
+                                </label>
+                                <input id="country" type="text" class="form-control rounded-3" name="country" value="<%= user.country || '' %>" placeholder="e.g. India" maxlength="50">
+                            </div>
+                        </div>
+
+                        <hr class="mb-4">
+
+                        <!-- ── SECTION: About Me ────────────────────────── -->
+                        <h6 class="fw-bold text-uppercase text-muted small mb-4" style="letter-spacing: 0.5px;">
+                            <i class="fa-solid fa-pen-nib text-warning me-2"></i>About Me
+                        </h6>
+
+                        <div class="mb-5">
+                            <label for="bio" class="form-label fw-semibold small d-flex justify-content-between">
+                                <span>Bio <span class="text-muted fw-normal ms-1">(optional)</span></span>
+                                <span class="text-muted fw-normal"><span id="bioCount"><%= user.bio ? user.bio.length : 0 %></span> / 500</span>
+                            </label>
+                            <textarea id="bio" name="bio" class="form-control rounded-3" rows="4" maxlength="500" placeholder="Tell others a little about yourself..." oninput="updateBioCount(this)"><%= user.bio || '' %></textarea>
+                            <div class="form-text text-muted">Share your interests, travel stories, or what you love about hosting.</div>
+                        </div>
+
+                        <!-- ── SECTION: Account Information (Read-only) ─── -->
+                        <div class="bg-light p-4 rounded-4 mb-4">
+                            <h6 class="fw-bold text-uppercase text-muted small mb-3" style="letter-spacing: 0.5px;">
+                                <i class="fa-solid fa-circle-info text-secondary me-2"></i>Account Information
+                            </h6>
+                            
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <p class="text-muted small mb-1">Role</p>
+                                    <p class="fw-semibold mb-0 text-capitalize"><%= user.role %></p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p class="text-muted small mb-1">Member Since</p>
+                                    <p class="fw-semibold mb-0"><%= user.createdAt ? user.createdAt.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : user._id.getTimestamp().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) %></p>
+                                </div>
+
+                                <% if (user.role === 'host' && typeof hostProfile !== 'undefined' && hostProfile) { %>
+                                    <div class="col-sm-6">
+                                        <p class="text-muted small mb-1">Verification Status</p>
+                                        <p class="fw-semibold mb-0">
+                                            <% if (hostProfile.isVerified) { %>
+                                                <span class="text-success"><i class="fa-solid fa-circle-check me-1"></i>Verified</span>
+                                            <% } else { %>
+                                                <span class="text-warning"><i class="fa-solid fa-clock me-1"></i>Pending</span>
+                                            <% } %>
+                                        </p>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <p class="text-muted small mb-1">Hosting Since</p>
+                                        <p class="fw-semibold mb-0"><%= hostProfile.joinedAsHost.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) %></p>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <!-- ── ACTION BUTTONS ───────────────────────────── -->
+                        <div class="d-flex flex-column flex-sm-row gap-3">
+                            <a href="/user/profile" class="btn btn-outline-secondary rounded-pill px-5 fw-semibold">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger rounded-pill px-5 fw-semibold flex-grow-1">
+                                <i class="fa-solid fa-floppy-disk me-2"></i>Save Changes
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- /RIGHT COLUMN -->
+
+        </div>
+    </form>
+</div>
+
+<script>
+    function updateBioCount(el) {
+        document.getElementById("bioCount").textContent = el.value.length;
+    }
+
+    // Custom Bootstrap validation for required fields
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>

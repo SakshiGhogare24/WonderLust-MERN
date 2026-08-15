@@ -2,7 +2,7 @@ import express from "express";
 import multer from "multer";
 import wrapAsync from "../utils/wrapAsync.js";
 import hostController from "../controllers/host.js";
-import { isLoggedIn } from "../middleware.js";
+import { isLoggedIn, isHost } from "../middleware.js";
 import { storage } from "../cloudConfig.js";
 
 const router = express.Router();
@@ -18,23 +18,20 @@ router.route("/")
     .post(isLoggedIn, wrapAsync(hostController.registerHost));
 
 
-// GET /host/dashboard → Host dashboard          (login required)
-router.get("/dashboard", isLoggedIn, wrapAsync(hostController.showDashboard));
+// GET /host/dashboard → Host dashboard          (login + host role required)
+router.get("/dashboard", isLoggedIn, isHost, wrapAsync(hostController.showDashboard));
 
 
-// GET /host/listings  → All host's own listings (login required)
-router.get("/listings", isLoggedIn, wrapAsync(hostController.showMyListings));
+// GET /host/listings  → All host's own listings (login + host role required)
+router.get("/listings", isLoggedIn, isHost, wrapAsync(hostController.showMyListings));
 
 
-// GET  /host/profile       → View host profile    (login required)
-// GET  /host/profile/edit  → Show edit form        (login required)
-// POST /host/profile/edit  → Save bio + city       (login required)
-router.get("/profile", isLoggedIn, wrapAsync(hostController.showProfile));
+// GET  /host/profile       → View host profile    (login + host role required)
+router.get("/profile", isLoggedIn, isHost, wrapAsync(hostController.showProfile));
 
-router.route("/profile/edit")
-    .get(isLoggedIn, wrapAsync(hostController.showEditProfile))
-    // upload.single parses multipart/form-data and attaches req.file when an image is submitted
-    .post(isLoggedIn, upload.single("profileImage"), wrapAsync(hostController.updateProfile));
+
+// GET /host/bookings → All bookings received for this host's listings (login + host role required)
+router.get("/bookings", isLoggedIn, isHost, wrapAsync(hostController.showHostBookings));
 
 
 export default router;

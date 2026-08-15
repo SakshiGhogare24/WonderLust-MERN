@@ -48,6 +48,8 @@ import reviewRouter from './routes/review.js';
 import userRouter from './routes/user.js';
 import hostRouter from './routes/host.js';
 import wishlistRouter from './routes/wishlist.js';
+import bookingRouter from './routes/booking.js';
+import hostProfileRouter from './routes/hostProfile.js';
 
 //flash
 import flash from "connect-flash";
@@ -144,8 +146,14 @@ app.use("/user",userRouter);
 //host
 app.use("/host", hostRouter);
 
+//host profile
+app.use("/hosts", hostProfileRouter);
+
 //wishlist
 app.use("/wishlist", wishlistRouter);
+
+//booking
+app.use("/bookings", bookingRouter);
 
 app.get("/", (req, res) => {
     res.redirect("/listings");
@@ -164,7 +172,6 @@ app.get("/favicon.ico", (req, res) => {
 });
 
 app.all("/*splat", (req, res, next) => {
-    console.error(err);
     next(new ExpressError(404, "Page Not Found"));
 });
 

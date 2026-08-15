@@ -14,66 +14,313 @@
         class="show-listing-img"
     >
 
-    <div class="listing-content">
+    <%# ── Two-column layout: details (left) + booking card (right) ── %>
+    <div class="show-body-grid">
 
-        <div class="owner">
-            <h5>Owned by  <%= listing.owner.username %></h5>
-        </div>
-        <br>
+        <%# ── LEFT: existing listing details ── %>
+        <div class="listing-content">
 
-        <div class="price">
-            ₹ <%= listing.price.toLocaleString("en-IN") %> / night
-        </div>
 
-        <div class="location">
-            📍 <%= listing.location %>, <%= listing.country %>
-        </div>
 
-        <hr>
+            <div class="price">
+                ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+            </div>
 
-        <h2 class="heading">About this place</h2>
+            <div class="location">
+                📍 <%= listing.location %>, <%= listing.country %>
+            </div>
 
-        <p class="description">
-            <%= listing.description %>
-        </p>
+            <hr>
 
-        <hr>
+            <h2 class="heading">About this place</h2>
 
-        <div class="info">
-            <p><strong>Location:</strong> <%= listing.location %></p>
-            <p><strong>Country:</strong> <%= listing.country %></p>
-            <p><strong>Price:</strong> ₹ <%= listing.price.toLocaleString("en-IN") %> / night</p>
-        </div>
+            <p class="description">
+                <%= listing.description %>
+            </p>
 
-        <hr>
+            <hr>
 
-        <!--  Wishlist button — only shown to logged-in non-owner users  -->
-        <% if (currentUser && !currentUser.equals(listing.owner)) { %>
+            <div class="info">
+                <p><strong>Location:</strong> <%= listing.location %></p>
+                <p><strong>Country:</strong> <%= listing.country %></p>
+                <p><strong>Price:</strong> ₹ <%= listing.price.toLocaleString("en-IN") %> / night</p>
+            </div>
 
-            <% if (isSaved) { %>
-                <!-- Already saved → clicking removes it -->
-                <form action="/wishlist/<%= listing._id %>?_method=DELETE" method="POST" class="d-inline">
-                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold">
-                        <i class="fa-solid fa-heart me-2"></i>Saved to Wishlist
-                    </button>
-                </form>
-            <% } else { %>
-                <!-- Not saved → clicking saves it -->
-                <form action="/wishlist/<%= listing._id %>" method="POST" class="d-inline">
-                    <button type="submit" class="btn btn-outline-danger rounded-pill px-4 fw-semibold">
-                        <i class="fa-regular fa-heart me-2"></i>Save to Wishlist
-                    </button>
-                </form>
+            <hr>
+
+            <!--  Wishlist button — only shown to logged-in non-owner users  -->
+            <% if (currentUser && !currentUser.equals(listing.owner)) { %>
+
+                <% if (isSaved) { %>
+                    <!-- Already saved → clicking removes it -->
+                    <form action="/wishlist/<%= listing._id %>?_method=DELETE" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold">
+                            <i class="fa-solid fa-heart me-2"></i>Saved to Wishlist
+                        </button>
+                    </form>
+                <% } else { %>
+                    <!-- Not saved → clicking saves it -->
+                    <form action="/wishlist/<%= listing._id %>" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger rounded-pill px-4 fw-semibold">
+                            <i class="fa-regular fa-heart me-2"></i>Save to Wishlist
+                        </button>
+                    </form>
+                <% } %>
+
             <% } %>
 
-        <% } %>
+        </div>
+        <!--/listing-content-->
+
+        <%# ── RIGHT: Booking card ── %>
+        <aside class="booking-card-wrapper">
+            <div class="booking-card">
+
+                <%# ── Price header ── %>
+                <div class="bc-price-header">
+                    <span class="bc-price">
+                        ₹<%= listing.price.toLocaleString("en-IN") %>
+                    </span>
+                    <span class="bc-per-night">/ night</span>
+                </div>
+
+                <hr class="bc-divider">
+
+                <%#
+                  ── Three-way conditional for the card body ──────────────────
+                  OWNER   → ownership notice, no form
+                  GUEST   → POST /bookings form with all inputs inside
+                  VISITOR → anchor redirecting to /user/login
+                %>
+
+                <% if (currentUser && currentUser.equals(listing.owner)) { %>
+                    <%# ── Owner: cannot book their own listing ── %>
+
+                    <%# Inert display of the date/guest fields (cosmetic only) %>
+                    <div class="bc-fields-grid">
+                        <div class="bc-field bc-field--checkin">
+                            <label class="bc-label">CHECK-IN</label>
+                            <input type="date" class="bc-input" disabled>
+                        </div>
+                        <div class="bc-field bc-field--checkout">
+                            <label class="bc-label">CHECKOUT</label>
+                            <input type="date" class="bc-input" disabled>
+                        </div>
+                        <div class="bc-field bc-field--guests">
+                            <label class="bc-label">GUESTS</label>
+                            <input type="number" class="bc-input" value="1" disabled>
+                        </div>
+                    </div>
+
+                    <div class="bc-summary">
+                        <div class="bc-summary-row">
+                            <span class="bc-summary-label">
+                                ₹<%= listing.price.toLocaleString("en-IN") %> &times; <span id="bc-nights-display">0</span> nights
+                            </span>
+                            <span class="bc-summary-value" id="bc-subtotal-display">₹0</span>
+                        </div>
+                        <hr class="bc-divider">
+                        <div class="bc-summary-row bc-total-row">
+                            <span class="bc-total-label">Total</span>
+                            <span class="bc-total-value" id="bc-total-display">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="bc-owner-notice">
+                        <i class="fa-solid fa-house-chimney me-2"></i>
+                        This is your listing.
+                    </div>
+
+                <% } else if (currentUser) { %>
+                    <%#
+                      ── Logged-in guest: POST /bookings ──────────────────────
+                      ALL inputs live inside this form so every value is
+                      submitted in a single POST.
+                      listingId is a hidden field — the server uses it to
+                      look up the listing and derive price, host, etc.
+                      The client can NEVER manipulate pricePerNight,
+                      totalNights, totalPrice, or host.
+                    %>
+                    <form
+                        action="/bookings"
+                        method="POST"
+                        id="bc-reserve-form"
+                    >
+                        <%# Hidden: tells the server which listing is being booked %>
+                        <input
+                            type="hidden"
+                            name="listingId"
+                            value="<%= listing._id %>"
+                        >
+
+                        <%# Date + guest fields — values sent directly with the POST %>
+                        <div class="bc-fields-grid">
+
+                            <div class="bc-field bc-field--checkin">
+                                <label class="bc-label" for="bc-checkin">CHECK-IN</label>
+                                <input
+                                    id="bc-checkin"
+                                    type="date"
+                                    class="bc-input"
+                                    name="checkIn"
+                                    min="<%= new Date().toISOString().split('T')[0] %>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="bc-field bc-field--checkout">
+                                <label class="bc-label" for="bc-checkout">CHECKOUT</label>
+                                <input
+                                    id="bc-checkout"
+                                    type="date"
+                                    class="bc-input"
+                                    name="checkOut"
+                                    min="<%= new Date().toISOString().split('T')[0] %>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="bc-field bc-field--guests">
+                                <label class="bc-label" for="bc-guests">GUESTS</label>
+                                <input
+                                    id="bc-guests"
+                                    type="number"
+                                    class="bc-input"
+                                    name="guestCount"
+                                    value="1"
+                                    min="1"
+                                    max="20"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+                        <!--/bc-fields-grid-->
+
+                        <%# Booking summary — static placeholders; JS updates added later %>
+                        <div class="bc-summary">
+                            <div class="bc-summary-row">
+                                <span class="bc-summary-label">
+                                    ₹<%= listing.price.toLocaleString("en-IN") %> &times; <span id="bc-nights-display">0</span> nights
+                                </span>
+                                <span class="bc-summary-value" id="bc-subtotal-display">₹0</span>
+                            </div>
+                            <hr class="bc-divider">
+                            <div class="bc-summary-row bc-total-row">
+                                <span class="bc-total-label">Total</span>
+                                <span class="bc-total-value" id="bc-total-display">₹0</span>
+                            </div>
+                        </div>
+                        <!--/bc-summary-->
+
+                        <button
+                            type="submit"
+                            class="bc-reserve-btn"
+                            id="bc-reserve-btn"
+                        >
+                            Reserve
+                        </button>
+
+                    </form>
+
+                <% } else { %>
+                    <%# ── Logged-out visitor: redirect to login ── %>
+
+                    <%# Inert display fields (cosmetic only) %>
+                    <div class="bc-fields-grid">
+                        <div class="bc-field bc-field--checkin">
+                            <label class="bc-label">CHECK-IN</label>
+                            <input type="date" class="bc-input" disabled>
+                        </div>
+                        <div class="bc-field bc-field--checkout">
+                            <label class="bc-label">CHECKOUT</label>
+                            <input type="date" class="bc-input" disabled>
+                        </div>
+                        <div class="bc-field bc-field--guests">
+                            <label class="bc-label">GUESTS</label>
+                            <input type="number" class="bc-input" value="1" disabled>
+                        </div>
+                    </div>
+
+                    <div class="bc-summary">
+                        <div class="bc-summary-row">
+                            <span class="bc-summary-label">
+                                ₹<%= listing.price.toLocaleString("en-IN") %> &times; <span>0</span> nights
+                            </span>
+                            <span class="bc-summary-value">₹0</span>
+                        </div>
+                        <hr class="bc-divider">
+                        <div class="bc-summary-row bc-total-row">
+                            <span class="bc-total-label">Total</span>
+                            <span class="bc-total-value">₹0</span>
+                        </div>
+                    </div>
+
+                    <a href="/user/login" class="bc-reserve-btn bc-reserve-btn--link">
+                        Log in to Reserve
+                    </a>
+                <% } %>
+
+                <p class="bc-no-charge-note">You won't be charged yet</p>
+
+            </div>
+            <!--/booking-card-->
+        </aside>
+        <!--/booking-card-wrapper-->
 
     </div>
-    <!--/listing-content-->
+    <!--/show-body-grid-->
 
-
-
-    <!--review-->
+    <!-- ── HOSTED BY SECTION ──────────────────────────────────────────── -->
+    <% if (hostProfile) { %>
+    <div class="card border-0 shadow-sm rounded-4 p-4 my-5 bg-light">
+        <h4 class="fw-bold mb-4">Hosted By</h4>
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center mb-3 mb-md-0">
+                <div class="rounded-circle bg-danger d-flex align-items-center justify-content-center text-white fw-bold shadow-sm mx-auto"
+                     style="width: 100px; height: 100px; font-size: 2.5rem;">
+                    <%= listing.owner.username.charAt(0).toUpperCase() %>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <h4 class="fw-bold mb-1"><%= listing.owner.username %></h4>
+                <p class="text-muted small mb-2">
+                    <% if (listing.owner.city || listing.owner.country) { %>
+                        <i class="fa-solid fa-location-dot me-1 text-danger"></i>
+                        <%= listing.owner.city %><%= (listing.owner.city && listing.owner.country) ? ', ' : '' %><%= listing.owner.country %>
+                    <% } %>
+                </p>
+                <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+                    <% if (hostProfile.isVerified) { %>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold">
+                            <i class="fa-solid fa-circle-check me-1"></i>Verified
+                        </span>
+                    <% } else { %>
+                        <span class="badge bg-warning-subtle text-warning rounded-pill px-3 py-2 fw-semibold">
+                            <i class="fa-solid fa-clock me-1"></i>Pending
+                        </span>
+                    <% } %>
+                    <span class="text-muted small">
+                        <i class="fa-regular fa-calendar me-1"></i>
+                        Hosting since <%= hostProfile.joinedAsHost.toLocaleDateString("en-US", { month: "short", year: "numeric" }) %>
+                    </span>
+                </div>
+                <% if (listing.owner.bio) { %>
+                    <p class="mb-0 text-dark">
+                        <%= listing.owner.bio.length > 200 ? listing.owner.bio.substring(0, 200) + '...' : listing.owner.bio %>
+                    </p>
+                <% } else { %>
+                    <p class="mb-0 text-muted fst-italic">This host hasn't added a bio yet.</p>
+                <% } %>
+            </div>
+            <div class="col-md-3 text-center text-md-end mt-4 mt-md-0">
+                <a href="/hosts/<%= hostProfile._id %>" class="btn btn-outline-danger rounded-pill px-4 fw-semibold w-100">
+                    View Profile
+                </a>
+            </div>
+        </div>
+    </div>
+    <% } %>    <!--review-->
 
     <% if (currentUser){ %>
 

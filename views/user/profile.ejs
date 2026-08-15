@@ -1,0 +1,263 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- ===================== USER PROFILE PAGE ===================== -->
+<div class="container py-5" style="max-width: 860px;">
+
+    <!-- ── Welcome Banner ──────────────────────────────────────── -->
+    <div class="text-center mb-4">
+        <p class="text-muted small text-uppercase fw-semibold mb-1 ls-1">My Account</p>
+        <h1 class="fw-bold fs-2 mb-0">Welcome back, <%= user.username %></h1>
+    </div>
+
+    <!-- ── Profile Card ────────────────────────────────────────── -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <!-- Avatar + Name header -->
+        <div class="card-body text-center pt-5 pb-4 bg-light">
+            <!-- Default avatar placeholder (first letter of username) -->
+            <div class="rounded-circle bg-danger d-inline-flex align-items-center justify-content-center text-white fw-bold mx-auto mb-3"
+                style="width: 80px; height: 80px; font-size: 2rem;">
+                <%= user.username.charAt(0).toUpperCase() %>
+            </div>
+            <h4 class="fw-bold mb-1"><%= user.username %></h4>
+            <span class="badge rounded-pill
+                <% if (user.role === 'host') { %>
+                    bg-danger-subtle text-danger
+                <% } else { %>
+                    bg-primary-subtle text-primary
+                <% } %>
+                px-3 py-1" style="font-size: 0.8rem;">
+                <%= user.role.charAt(0).toUpperCase() + user.role.slice(1) %>
+            </span>
+        </div>
+
+        <!-- Details list -->
+        <ul class="list-group list-group-flush">
+
+            <!-- Username -->
+            <li class="list-group-item d-flex align-items-center px-4 py-3">
+                <div class="rounded-3 bg-danger-subtle d-flex align-items-center justify-content-center me-3"
+                    style="width: 40px; height: 40px; flex-shrink: 0;">
+                    <i class="fa-solid fa-user text-danger"></i>
+                </div>
+                <div>
+                    <p class="text-muted small mb-0">Username</p>
+                    <p class="fw-semibold mb-0"><%= user.username %></p>
+                </div>
+            </li>
+
+            <!-- Email -->
+            <li class="list-group-item d-flex align-items-center px-4 py-3">
+                <div class="rounded-3 bg-primary-subtle d-flex align-items-center justify-content-center me-3"
+                    style="width: 40px; height: 40px; flex-shrink: 0;">
+                    <i class="fa-solid fa-envelope text-primary"></i>
+                </div>
+                <div>
+                    <p class="text-muted small mb-0">Email</p>
+                    <p class="fw-semibold mb-0"><%= user.email %></p>
+                </div>
+            </li>
+
+            <!-- Role -->
+            <li class="list-group-item d-flex align-items-center px-4 py-3">
+                <div class="rounded-3 bg-success-subtle d-flex align-items-center justify-content-center me-3"
+                    style="width: 40px; height: 40px; flex-shrink: 0;">
+                    <i class="fa-solid fa-shield-halved text-success"></i>
+                </div>
+                <div>
+                    <p class="text-muted small mb-0">Role</p>
+                    <p class="fw-semibold mb-0"><%= user.role.charAt(0).toUpperCase() + user.role.slice(1) %></p>
+                </div>
+            </li>
+
+            <!-- Member Since -->
+            <li class="list-group-item d-flex align-items-center px-4 py-3">
+                <div class="rounded-3 bg-warning-subtle d-flex align-items-center justify-content-center me-3"
+                    style="width: 40px; height: 40px; flex-shrink: 0;">
+                    <i class="fa-solid fa-calendar text-warning"></i>
+                </div>
+                <div>
+                    <p class="text-muted small mb-0">Member Since</p>
+                    <%
+                        // Fallback to ObjectId timestamp if createdAt is not available
+                        const joinedDate = user.createdAt ? user.createdAt : user._id.getTimestamp();
+                    %>
+                    <p class="fw-semibold mb-0"><%= joinedDate.toDateString() %></p>
+                </div>
+            </li>
+
+        </ul>
+
+        <!-- Additional Information (Bio and Location) -->
+        <% if ((user.bio && user.bio.length > 0) || (user.city && user.city.length > 0) || (user.country && user.country.length > 0)) { %>
+            <div class="card-footer bg-white border-top-0 px-4 py-4">
+                <hr class="mt-0 mb-4">
+                
+                <% if ((user.city && user.city.length > 0) || (user.country && user.country.length > 0)) { %>
+                    <h6 class="fw-bold text-uppercase text-muted small mb-2" style="letter-spacing: 0.5px;">
+                        <i class="fa-solid fa-map-location-dot text-success me-2"></i>Location
+                    </h6>
+                    <p class="mb-4">
+                        <%= [user.city, user.country].filter(Boolean).join(", ") %>
+                    </p>
+                <% } %>
+                
+                <% if (user.bio && user.bio.length > 0) { %>
+                    <h6 class="fw-bold text-uppercase text-muted small mb-2" style="letter-spacing: 0.5px;">
+                        <i class="fa-solid fa-pen-nib text-warning me-2"></i>About Me
+                    </h6>
+                    <p class="mb-0 text-muted" style="line-height: 1.6;">
+                        <%= user.bio %>
+                    </p>
+                <% } %>
+            </div>
+        <% } %>
+
+    </div>
+    <!-- /Profile Card -->
+
+
+    <!-- ===================== QUICK STATS ===================== -->
+    <div class="mt-5">
+        <h5 class="fw-bold mb-4">
+            <i class="fa-solid fa-chart-simple text-danger me-2"></i>Quick Stats
+        </h5>
+
+        <div class="row g-4">
+
+            <!-- ── Bookings ────────────────────────────────────── -->
+            <div class="<%= user.role === 'host' ? 'col-md-4' : 'col-md-6' %>">
+                <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                    <div class="rounded-circle bg-primary-subtle d-inline-flex align-items-center justify-content-center mx-auto mb-3"
+                        style="width: 56px; height: 56px;">
+                        <i class="fa-solid fa-suitcase-rolling fa-lg text-primary"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1"><%= bookingCount %></h2>
+                    <p class="text-muted small mb-0">Bookings</p>
+                </div>
+            </div>
+
+            <!-- ── Wishlist ────────────────────────────────────── -->
+            <div class="<%= user.role === 'host' ? 'col-md-4' : 'col-md-6' %>">
+                <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                    <div class="rounded-circle bg-danger-subtle d-inline-flex align-items-center justify-content-center mx-auto mb-3"
+                        style="width: 56px; height: 56px;">
+                        <i class="fa-solid fa-heart fa-lg text-danger"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1"><%= wishlistCount %></h2>
+                    <p class="text-muted small mb-0">Wishlist</p>
+                </div>
+            </div>
+
+            <!-- ── Listings (host-only) ────────────────────────── -->
+            <% if (user.role === "host") { %>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                        <div class="rounded-circle bg-success-subtle d-inline-flex align-items-center justify-content-center mx-auto mb-3"
+                            style="width: 56px; height: 56px;">
+                            <i class="fa-solid fa-house fa-lg text-success"></i>
+                        </div>
+                        <h2 class="fw-bold mb-1"><%= listingCount %></h2>
+                        <p class="text-muted small mb-0">Listings</p>
+                    </div>
+                </div>
+            <% } %>
+
+        </div>
+        <!-- /row -->
+    </div>
+    <!-- /Quick Stats -->
+
+
+    <!-- ===================== MY DASHBOARD ===================== -->
+    <div class="mt-5">
+        <h5 class="fw-bold mb-4">
+            <i class="fa-solid fa-grip text-danger me-2"></i>My Dashboard
+        </h5>
+
+        <div class="row g-4">
+
+            <!-- ── My Trips ────────────────────────────────────── -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="rounded-3 bg-primary-subtle p-3">
+                            <i class="fa-solid fa-suitcase-rolling fa-lg text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0 text-dark">My Trips</h6>
+                    </div>
+                    <p class="text-muted small mb-3">View all your bookings.</p>
+                    <div class="mt-auto">
+                        <a href="/bookings" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                            Open <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Wishlist ────────────────────────────────────── -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="rounded-3 bg-danger-subtle p-3">
+                            <i class="fa-solid fa-heart fa-lg text-danger"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0 text-dark">Wishlist</h6>
+                    </div>
+                    <p class="text-muted small mb-3">View your saved properties.</p>
+                    <div class="mt-auto">
+                        <a href="/wishlist" class="btn btn-sm btn-outline-danger rounded-pill px-4">
+                            Open <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Edit Profile ────────────────────────────────────────── -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="rounded-3 bg-warning-subtle p-3">
+                            <i class="fa-solid fa-pen-to-square fa-lg text-warning"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0 text-dark">Edit Profile</h6>
+                    </div>
+                    <p class="text-muted small mb-3">Manage your personal information.</p>
+                    <div class="mt-auto">
+                        <a href="/user/profile/edit" class="btn btn-sm btn-outline-warning rounded-pill px-4 text-dark fw-semibold">
+                            Open <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Host Dashboard (host-only) ──────────────────── -->
+            <% if (user.role === "host") { %>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 border-start border-danger border-3">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="rounded-3 bg-danger-subtle p-3">
+                                <i class="fa-solid fa-chart-line fa-lg text-danger"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-dark">Host Dashboard</h6>
+                                <span class="badge bg-danger-subtle text-danger mt-1"
+                                    style="font-size: 0.65rem;">Host Only</span>
+                            </div>
+                        </div>
+                        <p class="text-muted small mb-3">Manage listings and bookings.</p>
+                        <div class="mt-auto">
+                            <a href="/host/dashboard" class="btn btn-sm btn-danger rounded-pill px-4">
+                                Open <i class="fa-solid fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+        </div>
+        <!-- /row -->
+    </div>
+    <!-- /My Dashboard -->
+
+</div>

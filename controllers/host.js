@@ -1,6 +1,7 @@
-import Host from "../models/host.js";
-import User from "../models/user.js";
+import Host    from "../models/host.js";
+import User    from "../models/user.js";
 import Listing from "../models/listing.js";
+import Booking from "../models/booking.js";
 
 
 // GET /host
@@ -31,13 +32,15 @@ const registerHost = async (req, res) => {
     // Create the Host profile linked to the logged-in user
     const host = new Host({
         user: req.user._id,
-        bio,
-        city,
     });
     await host.save();
 
-    // Upgrade the user's role from "client" → "host"
-    await User.findByIdAndUpdate(req.user._id, { role: "host" });
+    // Upgrade the user's role from "client" → "host" and optionally save their bio and city
+    await User.findByIdAndUpdate(req.user._id, { 
+        role: "host",
+        ...(bio && { bio }),
+        ...(city && { city })
+    });
 
     req.flash("success", "Welcome! You are now a WonderLust Host 🎉");
     res.redirect("/host/dashboard");
@@ -99,38 +102,27 @@ const showProfile = async (req, res) => {
 };
 
 
-// GET /host/profile/edit
-// Pre-fills the edit form with current bio and city
-const showEditProfile = async (req, res) => {
-    const hostProfile = await Host.findOne({ user: req.user._id });
-    res.render("host/editProfile", { hostProfile });
+// Old edit profile methods were removed.
+
+
+// GET /host/bookings
+// Fetches every Booking whose host field matches the logged-in user.
+// Sorted newest-first (createdAt: -1) so the most recent reservation
+// is always at the top of the page.
+//
+// Populates:
+//   listing – provides image, title, location, country, _id for the card.
+//   guest   – projection "username" only; avoids pulling password hashes
+//             or any other sensitive User fields.
+const showHostBookings = async (req, res) => {
+    const bookings = await Booking
+        .find({ host: req.user._id })       // scope: only this host's bookings
+        .sort({ createdAt: -1 })            // newest booking first
+        .populate("listing")               // full listing doc for card display
+        .populate("guest", "username");    // guest username only
+
+    res.render("host/hostBookings", { bookings });
 };
 
 
-// POST /host/profile/edit
-// Updates bio and city on the Host document.
-// If a profile image is uploaded, stores url + filename in host.profileImage.
-// If no image is uploaded, existing profileImage is preserved unchanged.
-const updateProfile = async (req, res) => {
-    const { bio, city, phone } = req.body;
-
-    const host = await Host.findOneAndUpdate(
-        { user: req.user._id },
-        { bio, city, phone },
-        { new: true, runValidators: true }
-    );
-
-    // Only overwrite profileImage when the user actually uploaded a new file
-    if (typeof req.file !== "undefined") {
-        const url      = req.file.path;
-        const filename = req.file.filename;
-        host.profileImage = { url, filename };
-        await host.save();
-    }
-
-    req.flash("success", "Profile updated successfully!");
-    res.redirect("/host/profile");
-};
-
-
-export default { showRegisterForm, registerHost, showDashboard, showMyListings, showProfile, showEditProfile, updateProfile };
+export default { showRegisterForm, registerHost, showDashboard, showMyListings, showProfile, showHostBookings };

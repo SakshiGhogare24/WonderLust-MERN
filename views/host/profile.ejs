@@ -12,7 +12,7 @@
             <a href="/host/dashboard" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2">
                 <i class="fa-solid fa-arrow-left"></i> Dashboard
             </a>
-            <a href="/host/profile/edit" class="btn btn-danger rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm">
+            <a href="/user/profile/edit" class="btn btn-danger rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm">
                 <i class="fa-solid fa-pen"></i> Edit Profile
             </a>
         </div>
@@ -27,20 +27,11 @@
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
 
-                <!-- ── Avatar ──────────────────────────────────── -->
                 <div class="d-flex justify-content-center mb-3">
-                    <% if (hostProfile.profileImage && hostProfile.profileImage.url && hostProfile.profileImage.url.length > 0) { %>
-                        <img
-                            src="<%= hostProfile.profileImage.url %>"
-                            alt="<%= currentUser.username %>'s profile picture"
-                            class="rounded-circle border shadow-sm"
-                            style="width: 110px; height: 110px; object-fit: cover;">
-                    <% } else { %>
-                        <div class="rounded-circle bg-danger d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
-                             style="width: 110px; height: 110px; font-size: 2.8rem;">
-                            <%= currentUser.username.charAt(0).toUpperCase() %>
-                        </div>
-                    <% } %>
+                    <div class="rounded-circle bg-danger d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
+                         style="width: 110px; height: 110px; font-size: 2.8rem;">
+                        <%= currentUser.username.charAt(0).toUpperCase() %>
+                    </div>
                 </div>
 
                 <!-- ── Name, email, host badge ──────────────────── -->
@@ -140,7 +131,7 @@
                         <h6 class="fw-bold text-uppercase text-muted small mb-0" style="letter-spacing: 0.5px;">
                             <i class="fa-solid fa-house-chimney text-danger me-2"></i>Host Information
                         </h6>
-                        <a href="/host/profile/edit" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
+                        <a href="/user/profile/edit" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
                             <i class="fa-solid fa-pen me-1"></i>Edit
                         </a>
                     </div>
@@ -153,31 +144,17 @@
                                 <i class="fa-solid fa-location-dot text-danger me-1"></i>City
                             </p>
                             <p class="fw-semibold mb-0 text-dark">
-                                <% if (hostProfile.city && hostProfile.city.length > 0) { %>
-                                    <%= hostProfile.city %>
+                                <% if (currentUser.city && currentUser.city.length > 0) { %>
+                                    <%= currentUser.city %>
                                 <% } else { %>
                                     <span class="text-muted fst-italic fw-normal">
-                                        Not set &nbsp;·&nbsp; <a href="/host/profile/edit" class="text-danger text-decoration-none">Add city →</a>
+                                        Not set &nbsp;·&nbsp; <a href="/user/profile/edit" class="text-danger text-decoration-none">Add city →</a>
                                     </span>
                                 <% } %>
                             </p>
                         </div>
 
-                        <!-- Phone -->
-                        <div class="col-sm-6">
-                            <p class="text-muted small mb-1">
-                                <i class="fa-solid fa-phone text-danger me-1"></i>Phone
-                            </p>
-                            <p class="fw-semibold mb-0 text-dark">
-                                <% if (hostProfile.phone && hostProfile.phone.length > 0) { %>
-                                    <%= hostProfile.phone %>
-                                <% } else { %>
-                                    <span class="text-muted fst-italic fw-normal">
-                                        Not set &nbsp;·&nbsp; <a href="/host/profile/edit" class="text-danger text-decoration-none">Add phone →</a>
-                                    </span>
-                                <% } %>
-                            </p>
-                        </div>
+
 
                         <!-- Joined as Host -->
                         <div class="col-sm-6">
@@ -210,14 +187,14 @@
                             <p class="text-muted small mb-2">
                                 <i class="fa-solid fa-pen-line text-danger me-1"></i>About Me
                             </p>
-                            <% if (hostProfile.bio && hostProfile.bio.length > 0) { %>
+                            <% if (currentUser.bio && currentUser.bio.length > 0) { %>
                                 <p class="mb-0 text-dark" style="line-height: 1.8;">
-                                    <%= hostProfile.bio %>
+                                    <%= currentUser.bio %>
                                 </p>
                             <% } else { %>
                                 <p class="mb-0 text-muted fst-italic">
                                     No bio added yet.
-                                    <a href="/host/profile/edit" class="text-danger text-decoration-none">Add one →</a>
+                                    <a href="/user/profile/edit" class="text-danger text-decoration-none">Add one →</a>
                                 </p>
                             <% } %>
                         </div>

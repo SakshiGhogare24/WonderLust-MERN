@@ -1,91 +1,107 @@
+<%
+  function buildCategoryUrl(newCategory) {
+    let params = new URLSearchParams();
+    if (newCategory) params.append("category", newCategory);
+    if (typeof query !== 'undefined' && query) params.append("query", query);
+    if (typeof minPrice !== 'undefined' && minPrice) params.append("minPrice", minPrice);
+    if (typeof maxPrice !== 'undefined' && maxPrice) params.append("maxPrice", maxPrice);
+    if (typeof city !== 'undefined' && city) params.append("city", city);
+    if (typeof country !== 'undefined' && country) params.append("country", country);
+    if (typeof sort !== 'undefined' && sort) params.append("sort", sort);
+    
+    const qs = params.toString();
+    return "/listings" + (qs ? "?" + qs : "");
+  }
+%>
+
 <div class="container-fluid  py-2 mb-3 mt-3 ">
     <div class="d-flex flex-nowrap overflow-auto gap-4 justify-content-start align-items-center">
 
-        <a href="/listings" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-border-all fs-7"></i>
                 <p class="small mt-2 mb-0">All</p>
             </div>
         </a>
 
-        <a href="/listings/category/Beach" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Beach') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-umbrella-beach fs-7"></i>
                 <p class="small mt-2 mb-0">Beach</p>
             </div>
         </a>
 
-        <a href="/listings/category/Mountain" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Mountain') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-mountain fs-7"></i>
                 <p class="small mt-2 mb-0">Mountain</p>
             </div>
         </a>
 
-        <a href="/listings/category/Camping" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Camping') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-campground fs-7"></i>
                 <p class="small mt-2 mb-0">Camping</p>
             </div>
         </a>
 
-        <a href="/listings/category/Cabin" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Cabin') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-house fs-7"></i>
                 <p class="small mt-2 mb-0">Cabin</p>
             </div>
         </a>
 
-        <a href="/listings/category/Lake" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Lake') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-water fs-7"></i>
                 <p class="small mt-2 mb-0">Lake</p>
             </div>
         </a>
 
-        <a href="/listings/category/Farm" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Farm') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-tractor fs-7"></i>
                 <p class="small mt-2 mb-0">Farm</p>
             </div>
         </a>
 
-        <a href="/listings/category/City" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('City') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-city fs-7"></i>
                 <p class="small mt-2 mb-0">City</p>
             </div>
         </a>
 
-        <a href="/listings/category/Luxury" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Luxury') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-gem fs-7"></i>
                 <p class="small mt-2 mb-0">Luxury</p>
             </div>
         </a>
 
-        <a href="/listings/category/Trending" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Trending') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-fire fs-7"></i>
                 <p class="small mt-2 mb-0">Trending</p>
             </div>
         </a>
 
-        <a href="/listings/category/Castle" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Castle') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-chess-rook fs-7"></i>
                 <p class="small mt-2 mb-0">Castle</p>
             </div>
         </a>
 
-        <a href="/listings/category/Pool" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Pool') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-solid fa-person-swimming fs-7"></i>
                 <p class="small mt-2 mb-0">Pool</p>
             </div>
         </a>
 
-        <a href="/listings/category/Arctic" class="text-decoration-none text-dark">
+        <a href="<%= buildCategoryUrl('Arctic') %>" class="text-decoration-none text-dark">
             <div class="filter text-center">
                 <i class="fa-regular fa-snowflake fs-7"></i>
                 <p class="small mt-2 mb-0">Arctic</p>

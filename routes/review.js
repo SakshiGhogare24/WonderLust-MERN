@@ -3,7 +3,7 @@ const router = express.Router({ mergeParams: true });
 
 //all imports
 import wrapasync from '../utils/wrapAsync.js';
-import {validateReview, isLoggedIn } from "../middleware.js";
+import { validateReview, isLoggedIn, isReviewAuthor } from "../middleware.js";
 import reviewController from "../controllers/review.js";
 
 
@@ -12,7 +12,9 @@ import reviewController from "../controllers/review.js";
 router.post("/", isLoggedIn, validateReview, wrapasync(reviewController.createReview));
 
 //delete review
-router.delete("/:reviewId", isLoggedIn, wrapasync(reviewController.deleteReview));
+// isLoggedIn      → authentication (req.user must exist before ownership check)
+// isReviewAuthor  → resource-level authorization (only the author may delete)
+router.delete("/:reviewId", isLoggedIn, wrapasync(isReviewAuthor), wrapasync(reviewController.deleteReview));
 
 
 export default router;

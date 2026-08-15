@@ -536,3 +536,485 @@ body {
 .host-listing-card:hover img {
     transform: scale(1.04);
 }
+
+/* ============================================================
+   SHOW PAGE — TWO-COLUMN BODY GRID
+   Left column: listing details + reviews
+   Right column: sticky booking card
+   ============================================================ */
+.show-body-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 48px;
+    align-items: start;
+    margin-top: 28px;
+}
+
+/* ============================================================
+   BOOKING CARD — SHELL
+   ============================================================ */
+.booking-card-wrapper {
+    position: sticky;
+    top: 90px;          /* clears the fixed navbar */
+}
+
+.booking-card {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================================
+   BOOKING CARD — PRICE HEADER
+   ============================================================ */
+.bc-price-header {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.bc-price {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.bc-per-night {
+    font-size: 1rem;
+    color: #717171;
+    font-weight: 400;
+}
+
+/* ============================================================
+   BOOKING CARD — DIVIDER
+   ============================================================ */
+.bc-divider {
+    border: none;
+    border-top: 1px solid #ebebeb;
+    margin: 18px 0;
+}
+
+/* ============================================================
+   BOOKING CARD — DATE + GUEST FIELDS GRID
+   Mimics Airbnb's bordered-box 2×1 + full-width layout
+   ============================================================ */
+.bc-fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    border: 1px solid #b0b0b0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.bc-field {
+    padding: 10px 14px;
+    position: relative;
+}
+
+/* Right border between check-in and checkout */
+.bc-field--checkin {
+    border-right: 1px solid #b0b0b0;
+    border-bottom: 1px solid #b0b0b0;
+}
+
+.bc-field--checkout {
+    border-bottom: 1px solid #b0b0b0;
+}
+
+/* Guests spans the full width */
+.bc-field--guests {
+    grid-column: 1 / -1;
+}
+
+.bc-label {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: #222222;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.bc-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 0.9rem;
+    color: #333;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.bc-input:focus {
+    outline: 2px solid #ff385c;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   BOOKING CARD — SUMMARY ROWS
+   ============================================================ */
+.bc-summary {
+    margin-bottom: 20px;
+}
+
+.bc-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+}
+
+.bc-summary-label,
+.bc-summary-value {
+    font-size: 0.95rem;
+    color: #222;
+}
+
+.bc-total-row {
+    padding-top: 8px;
+}
+
+.bc-total-label,
+.bc-total-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+/* ============================================================
+   BOOKING CARD — RESERVE BUTTON
+   ============================================================ */
+.bc-reserve-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #ff385c 0%, #e31c5f 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 8px rgba(227, 28, 95, 0.30);
+}
+
+.bc-reserve-btn:hover {
+    background: linear-gradient(135deg, #e03150 0%, #c0184f 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(227, 28, 95, 0.38);
+    color: #ffffff;
+}
+
+.bc-reserve-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(227, 28, 95, 0.30);
+}
+
+/* Anchor variant keeps button appearance */
+a.bc-reserve-btn--link {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* ============================================================
+   BOOKING CARD — "YOU WON'T BE CHARGED YET" NOTE
+   ============================================================ */
+.bc-no-charge-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #717171;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/* ============================================================
+   BOOKING CARD — OWNER NOTICE
+   ============================================================ */
+.bc-owner-notice {
+    width: 100%;
+    padding: 14px 0;
+    background: #f7f7f7;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #555555;
+}
+
+/* ============================================================
+   RESPONSIVE — collapse to single column on tablets / mobile
+   ============================================================ */
+@media (max-width: 900px) {
+    .show-body-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .booking-card-wrapper {
+        position: static;   /* un-stick the card on small screens */
+        order: -1;          /* move card above listing details on mobile */
+    }
+}
+
+/* ============================================================
+   MY BOOKINGS DASHBOARD — CARD LIST
+   Each booking is a horizontal card: image left, details right.
+   ============================================================ */
+
+/* Vertical stack — one card per row */
+.mybookings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* ── Card shell ── */
+.mybooking-card {
+    display: grid;
+    grid-template-columns: 260px 1fr;   /* fixed image col, flexible detail col */
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #ebebeb;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.mybooking-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+/* ── Image column ── */
+.mybooking-img-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.mybooking-img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.mybooking-img-link:hover .mybooking-img {
+    transform: scale(1.06);
+}
+
+/* Status badge overlaid on the image (top-left corner) */
+.mybooking-status-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(4px);
+}
+
+.mybooking-status-badge--confirmed {
+    background: rgba(34, 197, 94, 0.90);
+    color: #ffffff;
+}
+
+.mybooking-status-badge--cancelled {
+    background: rgba(239, 68, 68, 0.88);
+    color: #ffffff;
+}
+
+/* ── Detail column (right side) ── */
+.mybooking-body {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Title + total price row */
+.mybooking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.mybooking-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 4px;
+}
+
+.mybooking-location {
+    font-size: 0.875rem;
+    color: #717171;
+    margin-bottom: 0;
+}
+
+/* Total price (top-right of the card) */
+.mybooking-total {
+    text-align: right;
+    flex-shrink: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #222222;
+    white-space: nowrap;
+}
+
+.mybooking-total-nights {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #717171;
+}
+
+/* Thin divider */
+.mybooking-divider {
+    border: none;
+    border-top: 1px solid #f0f0f0;
+    margin: 16px 0;
+}
+
+/* 3-column detail grid (check-in / check-out / guests / rate / host / booked-on) */
+.mybooking-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 20px;
+    margin-bottom: 20px;
+}
+
+.mybooking-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mybooking-detail-label {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #888888;
+}
+
+.mybooking-detail-value {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #222222;
+}
+
+/* ── Action buttons row ── */
+.mybooking-actions {
+    margin-top: auto;          /* pushes buttons to the bottom of the card */
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Base button style */
+.mybooking-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+/* View Listing — outlined dark */
+.mybooking-btn--view {
+    background: #ffffff;
+    border: 1.5px solid #222222;
+    color: #222222;
+}
+
+.mybooking-btn--view:hover {
+    background: #222222;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Cancel Booking — outlined red */
+.mybooking-btn--cancel {
+    background: #ffffff;
+    border: 1.5px solid #e31c5f;
+    color: #e31c5f;
+}
+
+.mybooking-btn--cancel:hover {
+    background: #e31c5f;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(227, 28, 95, 0.30);
+    transform: translateY(-1px);
+}
+
+/* Inert "Cancelled" label for already-cancelled bookings */
+.mybooking-btn--cancelled-label {
+    background: #f5f5f5;
+    border: 1.5px solid #dddddd;
+    color: #999999;
+    cursor: default;
+}
+
+/* ============================================================
+   MY BOOKINGS — RESPONSIVE
+   Stack image above details on small screens
+   ============================================================ */
+@media (max-width: 768px) {
+    .mybooking-card {
+        grid-template-columns: 1fr;
+    }
+
+    .mybooking-img {
+        min-height: 200px;
+        height: 200px;
+    }
+
+    .mybooking-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mybooking-header {
+        flex-direction: column;
+    }
+
+    .mybooking-total {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .mybooking-body {
+        padding: 18px 16px;
+    }
+
+    .mybooking-details {
+        grid-template-columns: 1fr 1fr;
+    }
+}

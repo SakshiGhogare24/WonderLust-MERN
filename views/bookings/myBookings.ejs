@@ -1,0 +1,222 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <%# ── PAGE HEADER ─────────────────────────────────────────────────────────── %>
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-5">
+        <div>
+            <p class="text-muted small text-uppercase fw-semibold mb-1" style="letter-spacing: 0.5px;">My Account</p>
+            <h1 class="fw-bold fs-2 mb-1 text-dark">
+                <i class="fa-solid fa-suitcase-rolling text-danger me-2"></i>My Trips
+            </h1>
+            <p class="text-muted mb-0">
+                <% if (bookings.length === 1) { %>
+                    1 booking
+                <% } else { %>
+                    <%= bookings.length %> bookings
+                <% } %>
+            </p>
+        </div>
+        <div>
+            <a href="/listings"
+               class="btn btn-outline-secondary rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-compass"></i> Explore Listings
+            </a>
+        </div>
+    </div>
+
+
+    <%# ── EMPTY STATE ──────────────────────────────────────────────────────────── %>
+    <% if (bookings.length === 0) { %>
+
+        <div class="text-center py-5 my-4 bg-white rounded-4 shadow-sm border">
+            <div class="mb-4">
+                <div class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center"
+                     style="width: 90px; height: 90px;">
+                    <i class="fa-solid fa-suitcase-rolling" style="font-size: 2.8rem;"></i>
+                </div>
+            </div>
+            <h4 class="fw-bold mb-2 text-dark">No trips yet.</h4>
+            <p class="text-muted mb-4" style="max-width: 400px; margin: 0 auto;">
+                You haven't made any bookings yet. Start exploring amazing places to stay.
+            </p>
+            <a href="/listings" class="btn btn-danger rounded-pill px-5 py-2 fw-semibold shadow-sm">
+                <i class="fa-solid fa-compass me-2"></i>Explore Listings
+            </a>
+        </div>
+
+
+    <%# ── BOOKINGS LIST ─────────────────────────────────────────────────────────── %>
+    <% } else { %>
+
+        <div class="mybookings-grid">
+
+            <% for (let booking of bookings) { %>
+
+            <%#
+              Guard: if a listing was deleted after the booking was made,
+              booking.listing will be null. Skip the card silently.
+            %>
+            <% if (!booking.listing) continue; %>
+
+            <div class="mybooking-card">
+
+                <%# ── LEFT: Property Image ─────────────────────────────────────── %>
+                <a href="/listings/<%= booking.listing._id %>" class="mybooking-img-link">
+                    <img
+                        src="<%= booking.listing.image && booking.listing.image.url
+                                 ? booking.listing.image.url
+                                 : 'https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?auto=format&fit=crop&w=800&q=80' %>"
+                        alt="<%= booking.listing.title %>"
+                        class="mybooking-img"
+                    >
+
+                    <%# Status badge overlaid on the image %>
+                    <span class="mybooking-status-badge mybooking-status-badge--<%= booking.bookingStatus %>">
+                        <% if (booking.bookingStatus === 'confirmed') { %>
+                            <i class="fa-solid fa-circle-check me-1"></i>Confirmed
+                        <% } else { %>
+                            <i class="fa-solid fa-circle-xmark me-1"></i>Cancelled
+                        <% } %>
+                    </span>
+                </a>
+
+                <%# ── RIGHT: Booking Details ───────────────────────────────────── %>
+                <div class="mybooking-body">
+
+                    <%# Title + location %>
+                    <div class="mybooking-header">
+                        <div>
+                            <h5 class="mybooking-title">
+                                <%= booking.listing.title %>
+                            </h5>
+                            <p class="mybooking-location">
+                                <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                                <%= booking.listing.location %>, <%= booking.listing.country %>
+                            </p>
+                        </div>
+                        <div class="mybooking-total">
+                            ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
+                            <span class="mybooking-total-nights"><%= booking.totalNights %> night<%= booking.totalNights > 1 ? 's' : '' %></span>
+                        </div>
+                    </div>
+
+                    <hr class="mybooking-divider">
+
+                    <%# Stay details grid %>
+                    <div class="mybooking-details">
+
+                        <div class="mybooking-detail-item">
+                            <span class="mybooking-detail-label">
+                                <i class="fa-regular fa-calendar-check me-1"></i>CHECK-IN
+                            </span>
+                            <span class="mybooking-detail-value">
+                                <%= new Date(booking.checkIn).toLocaleDateString("en-IN", {
+                                        day   : "numeric",
+                                        month : "short",
+                                        year  : "numeric"
+                                    }) %>
+                            </span>
+                        </div>
+
+                        <div class="mybooking-detail-item">
+                            <span class="mybooking-detail-label">
+                                <i class="fa-regular fa-calendar-xmark me-1"></i>CHECK-OUT
+                            </span>
+                            <span class="mybooking-detail-value">
+                                <%= new Date(booking.checkOut).toLocaleDateString("en-IN", {
+                                        day   : "numeric",
+                                        month : "short",
+                                        year  : "numeric"
+                                    }) %>
+                            </span>
+                        </div>
+
+                        <div class="mybooking-detail-item">
+                            <span class="mybooking-detail-label">
+                                <i class="fa-solid fa-user-group me-1"></i>GUESTS
+                            </span>
+                            <span class="mybooking-detail-value">
+                                <%= booking.guestCount %> guest<%= booking.guestCount > 1 ? 's' : '' %>
+                            </span>
+                        </div>
+
+                        <div class="mybooking-detail-item">
+                            <span class="mybooking-detail-label">
+                                <i class="fa-solid fa-indian-rupee-sign me-1"></i>RATE
+                            </span>
+                            <span class="mybooking-detail-value">
+                                ₹<%= booking.pricePerNight.toLocaleString("en-IN") %> / night
+                            </span>
+                        </div>
+
+                        <div class="mybooking-detail-item">
+                            <span class="mybooking-detail-label">
+                                <i class="fa-solid fa-house-user me-1"></i>HOST
+                            </span>
+                            <span class="mybooking-detail-value">
+                                <%= booking.host ? booking.host.username : "—" %>
+                            </span>
+                        </div>
+
+                        <div class="mybooking-detail-item">
+                            <span class="mybooking-detail-label">
+                                <i class="fa-regular fa-clock me-1"></i>BOOKED ON
+                            </span>
+                            <span class="mybooking-detail-value">
+                                <%= new Date(booking.createdAt).toLocaleDateString("en-IN", {
+                                        day   : "numeric",
+                                        month : "short",
+                                        year  : "numeric"
+                                    }) %>
+                            </span>
+                        </div>
+
+                    </div>
+                    <%#─ /mybooking-details %>
+
+                    <%# ── Action buttons ───────────────────────────────────────── %>
+                    <div class="mybooking-actions">
+
+                        <%# View Listing %>
+                        <a href="/listings/<%= booking.listing._id %>"
+                           class="mybooking-btn mybooking-btn--view">
+                            <i class="fa-solid fa-eye me-1"></i> View Listing
+                        </a>
+
+                        <%# Cancel — only shown when booking is still confirmed %>
+                        <% if (booking.bookingStatus === 'confirmed') { %>
+                            <form
+                                action="/bookings/<%= booking._id %>?_method=DELETE"
+                                method="POST"
+                                class="d-inline"
+                                onsubmit="return confirm('Cancel this booking?')"
+                            >
+                                <button type="submit" class="mybooking-btn mybooking-btn--cancel">
+                                    <i class="fa-solid fa-xmark me-1"></i> Cancel Booking
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <%# Cancelled state — inert label, no action %>
+                            <span class="mybooking-btn mybooking-btn--cancelled-label">
+                                <i class="fa-solid fa-ban me-1"></i> Cancelled
+                            </span>
+                        <% } %>
+
+                    </div>
+                    <%#─ /mybooking-actions %>
+
+                </div>
+                <%#─ /mybooking-body %>
+
+            </div>
+            <%#─ /mybooking-card %>
+
+            <% } %>
+
+        </div>
+        <%#─ /mybookings-grid %>
+
+    <% } %>
+
+</div>

@@ -5,6 +5,100 @@
 
        <%- include("../includes/categoryFilter") %>
 
+       <!-- ── ACTIVE FILTERS & SUMMARY ─────────────────────────────────────────── -->
+       <%
+         const hasCategory = typeof category !== 'undefined' && category;
+         const hasQuery = typeof query !== 'undefined' && query;
+         const hasMinPrice = typeof minPrice !== 'undefined' && minPrice;
+         const hasMaxPrice = typeof maxPrice !== 'undefined' && maxPrice;
+         const hasCity = typeof city !== 'undefined' && city;
+         const hasCountry = typeof country !== 'undefined' && country;
+         const hasSort = typeof sort !== 'undefined' && sort;
+
+         const hasFilters = hasCategory || hasQuery || hasMinPrice || hasMaxPrice || hasCity || hasCountry || hasSort;
+
+         function removeFilterUrl(filterKey) {
+           let params = new URLSearchParams();
+           if (hasCategory && filterKey !== 'category') params.append("category", category);
+           if (hasQuery && filterKey !== 'query') params.append("query", query);
+           if (hasCity && filterKey !== 'city') params.append("city", city);
+           if (hasCountry && filterKey !== 'country') params.append("country", country);
+           if (hasSort && filterKey !== 'sort') params.append("sort", sort);
+           
+           if (filterKey !== 'price') {
+               if (hasMinPrice) params.append("minPrice", minPrice);
+               if (hasMaxPrice) params.append("maxPrice", maxPrice);
+           }
+           
+           const qs = params.toString();
+           return "/listings" + (qs ? "?" + qs : "");
+         }
+
+         let sortLabel = "";
+         if (hasSort) {
+           if (sort === 'newest') sortLabel = "Newest";
+           else if (sort === 'oldest') sortLabel = "Oldest";
+           else if (sort === 'price_asc') sortLabel = "Price: Low to High";
+           else if (sort === 'price_desc') sortLabel = "Price: High to Low";
+           else if (sort === 'alpha') sortLabel = "Alphabetical (A-Z)";
+         }
+       %>
+
+       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 mt-2">
+           <h5 class="fw-bold mb-3 mb-md-0 text-dark">
+               Showing <%= allList.length %> propert<%= allList.length === 1 ? 'y' : 'ies' %>
+           </h5>
+           
+           <% if (hasFilters) { %>
+               <div class="d-flex flex-wrap align-items-center gap-2">
+                   
+                   <% if (hasQuery) { %>
+                       <span class="badge rounded-pill bg-light text-dark border d-flex align-items-center px-3 py-2 shadow-sm">
+                           Search: <%= query %>
+                           <a href="<%= removeFilterUrl('query') %>" class="text-secondary ms-2 text-decoration-none fw-bold" style="font-size: 1.1rem; line-height: 1;">&times;</a>
+                       </span>
+                   <% } %>
+
+                   <% if (hasCategory) { %>
+                       <span class="badge rounded-pill bg-light text-dark border d-flex align-items-center px-3 py-2 shadow-sm">
+                           <%= category %>
+                           <a href="<%= removeFilterUrl('category') %>" class="text-secondary ms-2 text-decoration-none fw-bold" style="font-size: 1.1rem; line-height: 1;">&times;</a>
+                       </span>
+                   <% } %>
+
+                   <% if (hasCity) { %>
+                       <span class="badge rounded-pill bg-light text-dark border d-flex align-items-center px-3 py-2 shadow-sm">
+                           City: <%= city %>
+                           <a href="<%= removeFilterUrl('city') %>" class="text-secondary ms-2 text-decoration-none fw-bold" style="font-size: 1.1rem; line-height: 1;">&times;</a>
+                       </span>
+                   <% } %>
+
+                   <% if (hasCountry) { %>
+                       <span class="badge rounded-pill bg-light text-dark border d-flex align-items-center px-3 py-2 shadow-sm">
+                           Country: <%= country %>
+                           <a href="<%= removeFilterUrl('country') %>" class="text-secondary ms-2 text-decoration-none fw-bold" style="font-size: 1.1rem; line-height: 1;">&times;</a>
+                       </span>
+                   <% } %>
+
+                   <% if (hasMinPrice || hasMaxPrice) { %>
+                       <span class="badge rounded-pill bg-light text-dark border d-flex align-items-center px-3 py-2 shadow-sm">
+                           ₹<%= hasMinPrice ? minPrice : '0' %> &ndash; <%= hasMaxPrice ? '₹'+maxPrice : 'Max' %>
+                           <a href="<%= removeFilterUrl('price') %>" class="text-secondary ms-2 text-decoration-none fw-bold" style="font-size: 1.1rem; line-height: 1;">&times;</a>
+                       </span>
+                   <% } %>
+
+                   <% if (hasSort) { %>
+                       <span class="badge rounded-pill bg-light text-dark border d-flex align-items-center px-3 py-2 shadow-sm">
+                           Sort: <%= sortLabel %>
+                           <a href="<%= removeFilterUrl('sort') %>" class="text-secondary ms-2 text-decoration-none fw-bold" style="font-size: 1.1rem; line-height: 1;">&times;</a>
+                       </span>
+                   <% } %>
+
+                   <a href="/listings" class="text-danger fw-semibold text-decoration-none ms-2 small">Clear All</a>
+               </div>
+           <% } %>
+       </div>
+
 
         <div class="row g-4">
           <% if(allList.length > 0){ %>

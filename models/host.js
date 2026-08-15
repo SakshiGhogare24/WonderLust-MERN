@@ -12,19 +12,6 @@ const hostSchema = new Schema(
             unique: true, // One host profile per user
         },
 
-        // Short bio displayed on the host profile
-        bio: {
-            type: String,
-            maxlength: [500, "Bio cannot exceed 500 characters"],
-            default: "",
-        },
-
-        // City where the host is primarily based
-        city: {
-            type: String,
-            default: "",
-        },
-
         // Timestamp when the user registered as a host
         joinedAsHost: {
             type: Date,
@@ -35,25 +22,7 @@ const hostSchema = new Schema(
         isVerified: {
             type: Boolean,
             default: false,
-        },
-
-        // Host's contact phone number (optional)
-        phone: {
-            type: String,
-            default: "",
-        },
-
-        // Host's profile picture stored via Cloudinary (optional)
-        profileImage: {
-            url: {
-                type: String,
-                default: "",
-            },
-            filename: {
-                type: String,
-                default: "",
-            },
-        },
+        }
     },
     {
         // Automatically manages createdAt and updatedAt timestamps
