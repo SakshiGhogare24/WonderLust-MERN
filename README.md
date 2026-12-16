@@ -5,7 +5,15 @@ A full-stack vacation rental platform with secure authentication, property listi
 
 🔗 https://wonderlust-mern-v4wg.onrender.com
 
----
+## 🚀 Live Deployment (AWS EC2 & Docker)
+
+🔗 http://13.235.67.108:8080
+
+ **Docker Hub Repository:** 
+ https://hub.docker.com/r/ghogaresakshi24/wonderlust-fullstack
+ 
+
+
 
 ## 📸 Features
 
